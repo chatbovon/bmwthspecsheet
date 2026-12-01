@@ -40285,5 +40285,423 @@
         ],
         "source_file": "X5-20261117-01_EN_1.pdf.asset.1796044871581.pdf",
         "pdf_url": "https://www.bmw.co.th/content/dam/bmw/marketTH/bmw_co_th/X5-20261117-01_EN_1.pdf.asset.1796044871581.pdf"
+    },
+    {
+        "series": "BMW iX1",
+        "pdf_source": "iX1_L-20261112-01_PRO_EN.pdf.asset.1795581952734.pdf",
+        "models": [
+            {
+                "model_name": "iX1 eDrive20L M Sport Pro",
+                "specifications": [
+                    {
+                        "category": "ENGINE AND PERFORMANCE",
+                        "details": [
+                            {
+                                "topic": "Electric motor",
+                                "value": "BMW eDrive Technology"
+                            },
+                            {
+                                "topic": "Maximum output (kW/hp)",
+                                "value": "150 / 204"
+                            },
+                            {
+                                "topic": "Maximum torque (Nm)",
+                                "value": "250"
+                            },
+                            {
+                                "topic": "Electric range ¹, NEDC (km)",
+                                "value": "469"
+                            },
+                            {
+                                "topic": "Electric range ¹, WLTP (km)",
+                                "value": "458 - 539"
+                            },
+                            {
+                                "topic": "Battery type (High voltage)",
+                                "value": "Lithium-ion"
+                            },
+                            {
+                                "topic": "High voltage battery energy content (kWh)",
+                                "value": "66.5"
+                            },
+                            {
+                                "topic": "Top speed (km/h)",
+                                "value": "175"
+                            },
+                            {
+                                "topic": "0 - 100 km/h (s)",
+                                "value": "8.6"
+                            },
+                            {
+                                "topic": "Electric energy consumption, NEDC (kWh/100 km)",
+                                "value": "15.0"
+                            },
+                            {
+                                "topic": "Electric energy consumption, WLTP (kWh/100 km)",
+                                "value": "15.8 - 13.4"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "WHEELS AND TYRES",
+                        "details": [
+                            {
+                                "topic": "Wheels",
+                                "value": "19\" M light-alloy wheels Double-spoke style Bicolour"
+                            },
+                            {
+                                "topic": "Tyre size",
+                                "value": "8 J × 19 / tyres 245/45 R 19"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "DIMENSION",
+                        "details": [
+                            {
+                                "topic": "Length / width / height (mm)",
+                                "value": "4,616 / 1,845 / 1,617"
+                            },
+                            {
+                                "topic": "Luggage capacity (l)",
+                                "value": "490 - 1,600"
+                            },
+                            {
+                                "topic": "Curb weight (kg)",
+                                "value": "2,024"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "AC CHARGING",
+                        "details": [
+                            {
+                                "topic": "Maximum charging power AC (kW)",
+                                "value": "11"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "CHARGING TIME 0 - 100%",
+                        "details": [
+                            {
+                                "topic": "AC charging at 2.3kW (220-230V / 10A / 1ph)",
+                                "value": "34 hours 30 minutes"
+                            },
+                            {
+                                "topic": "AC charging at 7.4kW Wallbox (230V / 32A / 1ph)",
+                                "value": "10 hours"
+                            },
+                            {
+                                "topic": "AC charging at 11kW Flexible Fast Charger (230V / 16A / 3ph)",
+                                "value": "6 hours 45 minutes"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "DC CHARGING",
+                        "details": [
+                            {
+                                "topic": "Maximum charging power DC (kW)",
+                                "value": "130"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "CHARGING TIME 10 - 80%",
+                        "details": [
+                            {
+                                "topic": "DC charging vehicle at 125A by EVSE",
+                                "value": "1 hour 14 minutes"
+                            },
+                            {
+                                "topic": "DC charging vehicle at 250A by EVSE",
+                                "value": "40 minutes"
+                            },
+                            {
+                                "topic": "DC charging vehicle at 500A by EVSE",
+                                "value": "32 minutes"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "Transmission and technology",
+                        "details": [
+                            {
+                                "topic": "Automatic transmission",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Driving Assistant",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Driving Assistant Plus",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Parking Assistant Plus",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Performance Control",
+                                "value": "■"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "Exterior",
+                        "details": [
+                            {
+                                "topic": "Adaptive LED headlights",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "High-beam assistant",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Panorama glass roof",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "M Sport exterior parts",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "M high-gloss Shadowline",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "M Roof rails high-gloss Shadowline",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "M Lights Shadowline",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "M high-gloss Shadowline with Extended Contents",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Automatic operation of tailgate",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Comfort access system",
+                                "value": "■"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "Interior",
+                        "details": [
+                            {
+                                "topic": "Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "M Leather steering wheel",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Sport seats for driver and front passenger",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Seat adjustment, electric, with memory",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Aluminium Hexacube Pale M interior trim",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "BMW Individual CraftedClarity glass application for interior elements",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Luxury instrument panel",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Ambient light",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Automatic air conditioning",
+                                "value": "■"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "Entertainment and communication",
+                        "details": [
+                            {
+                                "topic": "BMW Live Cockpit Plus",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "BMW Head-up display",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "HiFi loudspeaker system Harman Kardon",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "BMW ConnectedDrive",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Smartphone Integration",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "BMW Iconic sounds electric",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Wireless charging tray",
+                                "value": "■"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "Safety",
+                        "details": [
+                            {
+                                "topic": "Front airbags for driver and front passenger",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Side airbags for driver and front passenger",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Head airbags for all 4 outer seats",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Teleservices",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Intelligent Emergency Call",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "ISOFIX child seat mounting",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Dynamic Stability Control (DSC)",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Anti-lock Brake System (ABS)",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Dynamic Brake Control (DBC)",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Crash sensor",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Acoustic protection for pedestrians",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Tyre repair kit",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Tyre Pressure Monitoring System",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Lane Departure Warning with active return",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Front collision warning with brake intervention for pedestrians/cyclists",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Lane Change Warning with active return",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Rear crossing-traffic warning",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Rear Collision Warning",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Exit warning",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Steering and Lane Control Assistant",
+                                "value": "■"
+                            },
+                            {
+                                "topic": "Active cruise control with Stop&Go function",
+                                "value": "■"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "Line / package",
+                        "details": [
+                            {
+                                "topic": "M Sport Package Pro",
+                                "value": "■"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "Paintwork & Upholstery",
+                        "details": [
+                            {
+                                "topic": "Brooklyn Grey Metallic",
+                                "value": "Veganza Perforated - Castanea"
+                            },
+                            {
+                                "topic": "Carbon Black Metallic",
+                                "value": "Veganza Perforated - Castanea"
+                            },
+                            {
+                                "topic": "Mineral White Metallic",
+                                "value": "Veganza Perforated - Castanea"
+                            }
+                        ]
+                    },
+                    {
+                        "category": "Document References",
+                        "details": [
+                            {
+                                "topic": "Publication Date",
+                                "value": "24 November 2026"
+                            },
+                            {
+                                "topic": "Local package code",
+                                "value": "(ZLH)"
+                            }
+                        ]
+                    }
+                ],
+                "images": {},
+                "image_status": "new_model_scrape"
+            }
+        ],
+        "source_file": "iX1_L-20261112-01_PRO_EN.pdf.asset.1795581952734.pdf",
+        "pdf_url": "https://www.bmw.co.th/content/dam/bmw/marketTH/bmw_co_th/Topics/Specs/2025/iX1_L-20261112-01_PRO_EN.pdf.asset.1795581952734.pdf"
     }
 ]

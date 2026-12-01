@@ -1,569 +1,56 @@
 {
-    "series": "BMW X5",
-    "pdf_source": "X5-20261117-01_EN_1.pdf.asset.1796044871581.pdf",
+    "series": "BMW iX1",
+    "pdf_source": "iX1_L-20261112-01_PRO_EN.pdf.asset.1795581952734.pdf",
     "models": [
         {
-            "model_name": "X5 xDrive30d M Sport",
+            "model_name": "iX1 eDrive20L M Sport Pro",
             "specifications": [
                 {
                     "category": "ENGINE AND PERFORMANCE",
                     "details": [
                         {
-                            "topic": "Engine type",
-                            "value": "BMW TwinPower Turbo 6-cylinder diesel engine"
+                            "topic": "Electric motor",
+                            "value": "BMW eDrive Technology"
                         },
                         {
-                            "topic": "Displacement (cm³)",
-                            "value": "2,993"
+                            "topic": "Maximum output (kW/hp)",
+                            "value": "150 / 204"
                         },
                         {
-                            "topic": "Engine power (kW/hp/rpm)",
-                            "value": "210 / 286 / 4,000"
-                        },
-                        {
-                            "topic": "Engine torque (Nm/rpm)",
-                            "value": "650 / 1,500 - 2,500"
-                        },
-                        {
-                            "topic": "Electric motor power (kW/hp)",
-                            "value": "9 / 12"
-                        },
-                        {
-                            "topic": "Electric motor torque (Nm)",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Electrical range¹ , NEDC (km)",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Electric range¹ , WLTP (km)",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "High voltage battery energy content (kWh)",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "System output (kW/hp)",
-                            "value": "219 / 298"
-                        },
-                        {
-                            "topic": "System torque (Nm)",
-                            "value": "670"
-                        },
-                        {
-                            "topic": "Top speed (km/h)",
-                            "value": "233"
-                        },
-                        {
-                            "topic": "Top speed electric (km/h)",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "0 - 100 km/h (s)",
-                            "value": "6.1"
-                        },
-                        {
-                            "topic": "Electric energy consumption, NEDC (kWh/100 km)",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Electric energy consumption, WLTP (kWh/100 km)",
-                            "value": "-"
-                        }
-                    ]
-                },
-                {
-                    "category": "FUEL CONSUMPTION AND CO₂",
-                    "details": [
-                        {
-                            "topic": "Combined fuel consumption from ECO Sticker result (km/l)",
-                            "value": "14.1"
-                        },
-                        {
-                            "topic": "Combined CO₂ (g/km)",
-                            "value": "186"
-                        }
-                    ]
-                },
-                {
-                    "category": "WHEELS AND TYRES",
-                    "details": [
-                        {
-                            "topic": "Light alloy wheels",
-                            "value": "20\" M light alloy wheels Star-spoke style, Bicolour"
-                        },
-                        {
-                            "topic": "Y-spoke style, Bicolour",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Tyre size",
-                            "value": "Front: 9 J x 20 / tyres 275/45 R20 Rear: 10.5 J x 20 / tyres 305/40 R20"
-                        },
-                        {
-                            "topic": "Runflat tyres",
-                            "value": "■"
-                        }
-                    ]
-                },
-                {
-                    "category": "DIMENSION",
-                    "details": [
-                        {
-                            "topic": "Length / width / height (mm)",
-                            "value": "4,935 / 2,004 / 1,765"
-                        },
-                        {
-                            "topic": "Luggage capacity (l)",
-                            "value": "650 - 1,870"
-                        },
-                        {
-                            "topic": "Curb weight (kg)",
-                            "value": "2,295"
-                        }
-                    ]
-                },
-                {
-                    "category": "Transmission and technology",
-                    "details": [
-                        {
-                            "topic": "8-speed Steptronic Sport transmission",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Adaptive M suspension",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Adaptive 2-axle air suspension",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Driving Assistant Professional",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Parking Assistant Professional",
-                            "value": "■"
-                        }
-                    ]
-                },
-                {
-                    "category": "Exterior",
-                    "details": [
-                        {
-                            "topic": "Adaptive LED headlights",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "BMW kidney 'Iconic Glow'",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "M Lights Shadow Line",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "High-beam assistant",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Sport brake",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Comfort access system",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Soft-close function for doors",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Panorama glass roof",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Expanded exterior mirror package",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Aerodynamics package",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M high-gloss Shadow Line",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M High-gloss Shadowline with Extended Contents",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "M Roof rails high-gloss Shadow Line",
-                            "value": "■"
-                        }
-                    ]
-                },
-                {
-                    "category": "Interior",
-                    "details": [
-                        {
-                            "topic": "Seat heating for driver and front passenger",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Seat heating front and rear",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Heat Comfort Package, Front",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Comfort seats front, electrically adjustable",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Leather Steering Wheel",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Ambient light",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M headliner anthracite",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Cupholder Temperate",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "BMW Individual instrument panel finished in leather",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Interior Trim Finishers 'Carbon Fibre'",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Glass application 'CraftedClarity' for interior elements",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Roller sunblind for rear side windows",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "4-Zone Automatic air conditioning",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Seat Belts",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Luggage compartment package",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Travel & Comfort System",
-                            "value": "■"
-                        }
-                    ]
-                },
-                {
-                    "category": "Entertainment and communication",
-                    "details": [
-                        {
-                            "topic": "BMW Live Cockpit Professional",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "BMW ConnectedDrive",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Harman Kardon surround sound system",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Bowers & Wilkins Diamond surround sound system",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Smartphone integration",
-                            "value": "■"
-                        }
-                    ]
-                },
-                {
-                    "category": "Safety",
-                    "details": [
-                        {
-                            "topic": "Airbag for driver and front passenger",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Side airbags for driver and front passenger",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Head airbags for 1st and 2nd seat row",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Teleservices",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Intelligent Emergency Call",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Dynamic Stability Control (DSC)",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Dynamic Traction Control (DTC)",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Anti-lock Brake System (ABS)",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Brake Assist (BA)",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Cornering Brake Control (CBC)",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Electronic Parking Brake with automatic hold function",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Crash sensor",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Active Protection",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Park Distance Control (PDC)",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Acoustic protection for pedestrians",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Tyre Pressure Monitoring System",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Front Collision Warning with brake intervention consists of Collision",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Pedestrian Warning with city braking function",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Lane Departure Warning with lane return",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Lane Change Warning",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Rear crossing traffic warning",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Rear Collision Prevention",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Active cruise control with Stop&Go function",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Steering and Lane Control Assistant",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Emergency Stop Assistant",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Lane Change Assistant",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Lane Keeping Assistant with active side collision protection",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Front crossing traffic warning",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Evasion Assistant",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Crossroads Warning with city braking function",
-                            "value": "■"
-                        }
-                    ]
-                },
-                {
-                    "category": "Line / package",
-                    "details": [
-                        {
-                            "topic": "M Sport",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Sport Package Pro",
-                            "value": "-"
-                        }
-                    ]
-                },
-                {
-                    "category": "Paintwork & Upholstery",
-                    "details": [
-                        {
-                            "topic": "Skyscraper Grey Metallic",
-                            "value": "BMW Individual extended leather trim 'Merino' - Black"
-                        },
-                        {
-                            "topic": "Mineral White Metallic",
-                            "value": "BMW Individual extended leather trim 'Merino' - Coffee"
-                        },
-                        {
-                            "topic": "Black Sapphire Metallic",
-                            "value": "BMW Individual extended leather trim 'Merino' - Coffee"
-                        },
-                        {
-                            "topic": "Manhattan Metallic",
-                            "value": "BMW Individual extended leather trim 'Merino' - Coffee"
-                        }
-                    ]
-                },
-                {
-                    "category": "Document References",
-                    "details": [
-                        {
-                            "topic": "Publication Date",
-                            "value": "17 November 2026"
-                        },
-                        {
-                            "topic": "Local package code",
-                            "value": "(Z3T, Z4Y, Z7Z, Z9B, Z9R, Z9Q, ZLZ4, ZIL)"
-                        }
-                    ]
-                }
-            ],
-            "images": {
-                "Skyscraper Grey metallic": "images/X5_20260417_01_TH.asset.1779075010632/bmw_x5_xdrive30d_m_sport_skyscraper_grey_metallic.webp",
-                "Mineral White metallic": "images/X5_20260417_01_TH.asset.1779075010632/bmw_x5_xdrive30d_m_sport_mineral_white_metallic.webp",
-                "Black Sapphire metallic": "images/X5_20260417_01_TH.asset.1779075010632/bmw_x5_xdrive30d_m_sport_black_sapphire_metallic.webp",
-                "Manhattan metallic": "images/X5_20260417_01_TH.asset.1779075010632/bmw_x5_xdrive30d_m_sport_manhattan_metallic.webp"
-            },
-            "image_status": "reused_same_gen"
-        },
-        {
-            "model_name": "X5 xDrive50e M Sport",
-            "specifications": [
-                {
-                    "category": "ENGINE AND PERFORMANCE",
-                    "details": [
-                        {
-                            "topic": "Engine type",
-                            "value": "BMW TwinPower Turbo 6-cylinder petrol engine"
-                        },
-                        {
-                            "topic": "Displacement (cm³)",
-                            "value": "2,998"
-                        },
-                        {
-                            "topic": "Engine power (kW/hp/rpm)",
-                            "value": "230 / 313 / 5,000 - 6,500"
-                        },
-                        {
-                            "topic": "Engine torque (Nm/rpm)",
-                            "value": "450 / 1,750 - 4,700"
-                        },
-                        {
-                            "topic": "Electric motor power (kW/hp)",
-                            "value": "145 / 197"
-                        },
-                        {
-                            "topic": "Electric motor torque (Nm)",
-                            "value": "280"
-                        },
-                        {
-                            "topic": "Electrical range¹ , NEDC (km)",
-                            "value": "113"
-                        },
-                        {
-                            "topic": "Electric range¹ , WLTP (km)",
-                            "value": "94 - 100"
-                        },
-                        {
-                            "topic": "High voltage battery energy content (kWh)",
-                            "value": "29.5"
-                        },
-                        {
-                            "topic": "System output (kW/hp)",
-                            "value": "360 / 489"
-                        },
-                        {
-                            "topic": "System torque (Nm)",
-                            "value": "700"
-                        },
-                        {
-                            "topic": "Top speed (km/h)",
+                            "topic": "Maximum torque (Nm)",
                             "value": "250"
                         },
                         {
-                            "topic": "Top speed electric (km/h)",
-                            "value": "140"
+                            "topic": "Electric range ¹, NEDC (km)",
+                            "value": "469"
+                        },
+                        {
+                            "topic": "Electric range ¹, WLTP (km)",
+                            "value": "458 - 539"
+                        },
+                        {
+                            "topic": "Battery type (High voltage)",
+                            "value": "Lithium-ion"
+                        },
+                        {
+                            "topic": "High voltage battery energy content (kWh)",
+                            "value": "66.5"
+                        },
+                        {
+                            "topic": "Top speed (km/h)",
+                            "value": "175"
                         },
                         {
                             "topic": "0 - 100 km/h (s)",
-                            "value": "4.8"
+                            "value": "8.6"
                         },
                         {
                             "topic": "Electric energy consumption, NEDC (kWh/100 km)",
-                            "value": "23.7"
+                            "value": "15.0"
                         },
                         {
                             "topic": "Electric energy consumption, WLTP (kWh/100 km)",
-                            "value": "27.0 - 22.9"
-                        }
-                    ]
-                },
-                {
-                    "category": "FUEL CONSUMPTION AND CO₂",
-                    "details": [
-                        {
-                            "topic": "Combined fuel consumption from ECO Sticker result (km/l)",
-                            "value": "66.7"
-                        },
-                        {
-                            "topic": "Combined CO₂ (g/km)",
-                            "value": "35"
+                            "value": "15.8 - 13.4"
                         }
                     ]
                 },
@@ -571,20 +58,12 @@
                     "category": "WHEELS AND TYRES",
                     "details": [
                         {
-                            "topic": "Light alloy wheels",
-                            "value": "21\" M light alloy wheels Y-spoke style, Bicolour"
-                        },
-                        {
-                            "topic": "Y-spoke style, Bicolour",
-                            "value": "■"
+                            "topic": "Wheels",
+                            "value": "19\" M light-alloy wheels Double-spoke style Bicolour"
                         },
                         {
                             "topic": "Tyre size",
-                            "value": "Front: 9.5 J x 21 / tyres 275/40 R21 Rear: 10.5 J x 21 / tyres 315/35 R21"
-                        },
-                        {
-                            "topic": "Runflat tyres",
-                            "value": "■"
+                            "value": "8 J × 19 / tyres 245/45 R 19"
                         }
                     ]
                 },
@@ -593,15 +72,67 @@
                     "details": [
                         {
                             "topic": "Length / width / height (mm)",
-                            "value": "4,935 / 2,004 / 1,755"
+                            "value": "4,616 / 1,845 / 1,617"
                         },
                         {
                             "topic": "Luggage capacity (l)",
-                            "value": "500 - 1,720"
+                            "value": "490 - 1,600"
                         },
                         {
                             "topic": "Curb weight (kg)",
-                            "value": "2,495"
+                            "value": "2,024"
+                        }
+                    ]
+                },
+                {
+                    "category": "AC CHARGING",
+                    "details": [
+                        {
+                            "topic": "Maximum charging power AC (kW)",
+                            "value": "11"
+                        }
+                    ]
+                },
+                {
+                    "category": "CHARGING TIME 0 - 100%",
+                    "details": [
+                        {
+                            "topic": "AC charging at 2.3kW (220-230V / 10A / 1ph)",
+                            "value": "34 hours 30 minutes"
+                        },
+                        {
+                            "topic": "AC charging at 7.4kW Wallbox (230V / 32A / 1ph)",
+                            "value": "10 hours"
+                        },
+                        {
+                            "topic": "AC charging at 11kW Flexible Fast Charger (230V / 16A / 3ph)",
+                            "value": "6 hours 45 minutes"
+                        }
+                    ]
+                },
+                {
+                    "category": "DC CHARGING",
+                    "details": [
+                        {
+                            "topic": "Maximum charging power DC (kW)",
+                            "value": "130"
+                        }
+                    ]
+                },
+                {
+                    "category": "CHARGING TIME 10 - 80%",
+                    "details": [
+                        {
+                            "topic": "DC charging vehicle at 125A by EVSE",
+                            "value": "1 hour 14 minutes"
+                        },
+                        {
+                            "topic": "DC charging vehicle at 250A by EVSE",
+                            "value": "40 minutes"
+                        },
+                        {
+                            "topic": "DC charging vehicle at 500A by EVSE",
+                            "value": "32 minutes"
                         }
                     ]
                 },
@@ -609,23 +140,23 @@
                     "category": "Transmission and technology",
                     "details": [
                         {
-                            "topic": "8-speed Steptronic Sport transmission",
+                            "topic": "Automatic transmission",
                             "value": "■"
                         },
                         {
-                            "topic": "Adaptive M suspension",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Adaptive 2-axle air suspension",
+                            "topic": "Driving Assistant",
                             "value": "■"
                         },
                         {
-                            "topic": "Driving Assistant Professional",
+                            "topic": "Driving Assistant Plus",
                             "value": "■"
                         },
                         {
-                            "topic": "Parking Assistant Professional",
+                            "topic": "Parking Assistant Plus",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "Performance Control",
                             "value": "■"
                         }
                     ]
@@ -638,27 +169,7 @@
                             "value": "■"
                         },
                         {
-                            "topic": "BMW kidney 'Iconic Glow'",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Lights Shadow Line",
-                            "value": "■"
-                        },
-                        {
                             "topic": "High-beam assistant",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Sport brake",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Comfort access system",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Soft-close function for doors",
                             "value": "■"
                         },
                         {
@@ -666,23 +177,31 @@
                             "value": "■"
                         },
                         {
-                            "topic": "Expanded exterior mirror package",
+                            "topic": "M Sport exterior parts",
                             "value": "■"
                         },
                         {
-                            "topic": "M Aerodynamics package",
+                            "topic": "M high-gloss Shadowline",
                             "value": "■"
                         },
                         {
-                            "topic": "M high-gloss Shadow Line",
+                            "topic": "M Roof rails high-gloss Shadowline",
                             "value": "■"
                         },
                         {
-                            "topic": "M High-gloss Shadowline with Extended Contents",
+                            "topic": "M Lights Shadowline",
                             "value": "■"
                         },
                         {
-                            "topic": "M Roof rails high-gloss Shadow Line",
+                            "topic": "M high-gloss Shadowline with Extended Contents",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "Automatic operation of tailgate",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "Comfort access system",
                             "value": "■"
                         }
                     ]
@@ -691,23 +210,31 @@
                     "category": "Interior",
                     "details": [
                         {
-                            "topic": "Seat heating for driver and front passenger",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Seat heating front and rear",
+                            "topic": "Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
                             "value": "■"
                         },
                         {
-                            "topic": "Heat Comfort Package, Front",
+                            "topic": "M Leather steering wheel",
                             "value": "■"
                         },
                         {
-                            "topic": "Comfort seats front, electrically adjustable",
+                            "topic": "Sport seats for driver and front passenger",
                             "value": "■"
                         },
                         {
-                            "topic": "M Leather Steering Wheel",
+                            "topic": "Seat adjustment, electric, with memory",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "Aluminium Hexacube Pale M interior trim",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "BMW Individual CraftedClarity glass application for interior elements",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "Luxury instrument panel",
                             "value": "■"
                         },
                         {
@@ -715,43 +242,7 @@
                             "value": "■"
                         },
                         {
-                            "topic": "M headliner anthracite",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Cupholder Temperate",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "BMW Individual instrument panel finished in leather",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Interior Trim Finishers 'Carbon Fibre'",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Glass application 'CraftedClarity' for interior elements",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Roller sunblind for rear side windows",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "4-Zone Automatic air conditioning",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "M Seat Belts",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Luggage compartment package",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Travel & Comfort System",
+                            "topic": "Automatic air conditioning",
                             "value": "■"
                         }
                     ]
@@ -760,7 +251,15 @@
                     "category": "Entertainment and communication",
                     "details": [
                         {
-                            "topic": "BMW Live Cockpit Professional",
+                            "topic": "BMW Live Cockpit Plus",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "BMW Head-up display",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "HiFi loudspeaker system Harman Kardon",
                             "value": "■"
                         },
                         {
@@ -768,15 +267,15 @@
                             "value": "■"
                         },
                         {
-                            "topic": "Harman Kardon surround sound system",
-                            "value": "-"
-                        },
-                        {
-                            "topic": "Bowers & Wilkins Diamond surround sound system",
+                            "topic": "Smartphone Integration",
                             "value": "■"
                         },
                         {
-                            "topic": "Smartphone integration",
+                            "topic": "BMW Iconic sounds electric",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "Wireless charging tray",
                             "value": "■"
                         }
                     ]
@@ -785,7 +284,7 @@
                     "category": "Safety",
                     "details": [
                         {
-                            "topic": "Airbag for driver and front passenger",
+                            "topic": "Front airbags for driver and front passenger",
                             "value": "■"
                         },
                         {
@@ -793,7 +292,7 @@
                             "value": "■"
                         },
                         {
-                            "topic": "Head airbags for 1st and 2nd seat row",
+                            "topic": "Head airbags for all 4 outer seats",
                             "value": "■"
                         },
                         {
@@ -805,11 +304,11 @@
                             "value": "■"
                         },
                         {
-                            "topic": "Dynamic Stability Control (DSC)",
+                            "topic": "ISOFIX child seat mounting",
                             "value": "■"
                         },
                         {
-                            "topic": "Dynamic Traction Control (DTC)",
+                            "topic": "Dynamic Stability Control (DSC)",
                             "value": "■"
                         },
                         {
@@ -817,15 +316,7 @@
                             "value": "■"
                         },
                         {
-                            "topic": "Brake Assist (BA)",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Cornering Brake Control (CBC)",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Electronic Parking Brake with automatic hold function",
+                            "topic": "Dynamic Brake Control (DBC)",
                             "value": "■"
                         },
                         {
@@ -833,15 +324,11 @@
                             "value": "■"
                         },
                         {
-                            "topic": "Active Protection",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Park Distance Control (PDC)",
-                            "value": "■"
-                        },
-                        {
                             "topic": "Acoustic protection for pedestrians",
+                            "value": "■"
+                        },
+                        {
+                            "topic": "Tyre repair kit",
                             "value": "■"
                         },
                         {
@@ -849,31 +336,27 @@
                             "value": "■"
                         },
                         {
-                            "topic": "Front Collision Warning with brake intervention consists of Collision",
+                            "topic": "Lane Departure Warning with active return",
                             "value": "■"
                         },
                         {
-                            "topic": "Pedestrian Warning with city braking function",
+                            "topic": "Front collision warning with brake intervention for pedestrians/cyclists",
                             "value": "■"
                         },
                         {
-                            "topic": "Lane Departure Warning with lane return",
+                            "topic": "Lane Change Warning with active return",
                             "value": "■"
                         },
                         {
-                            "topic": "Lane Change Warning",
+                            "topic": "Rear crossing-traffic warning",
                             "value": "■"
                         },
                         {
-                            "topic": "Rear crossing traffic warning",
+                            "topic": "Rear Collision Warning",
                             "value": "■"
                         },
                         {
-                            "topic": "Rear Collision Prevention",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Active cruise control with Stop&Go function",
+                            "topic": "Exit warning",
                             "value": "■"
                         },
                         {
@@ -881,27 +364,7 @@
                             "value": "■"
                         },
                         {
-                            "topic": "Emergency Stop Assistant",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Lane Change Assistant",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Lane Keeping Assistant with active side collision protection",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Front crossing traffic warning",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Evasion Assistant",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "Crossroads Warning with city braking function",
+                            "topic": "Active cruise control with Stop&Go function",
                             "value": "■"
                         }
                     ]
@@ -909,10 +372,6 @@
                 {
                     "category": "Line / package",
                     "details": [
-                        {
-                            "topic": "M Sport",
-                            "value": "■"
-                        },
                         {
                             "topic": "M Sport Package Pro",
                             "value": "■"
@@ -923,20 +382,16 @@
                     "category": "Paintwork & Upholstery",
                     "details": [
                         {
-                            "topic": "Skyscraper Grey Metallic",
-                            "value": "BMW Individual extended leather trim 'Merino' - Black"
+                            "topic": "Brooklyn Grey Metallic",
+                            "value": "Veganza Perforated - Castanea"
+                        },
+                        {
+                            "topic": "Carbon Black Metallic",
+                            "value": "Veganza Perforated - Castanea"
                         },
                         {
                             "topic": "Mineral White Metallic",
-                            "value": "BMW Individual extended leather trim 'Merino' - Coffee"
-                        },
-                        {
-                            "topic": "Black Sapphire Metallic",
-                            "value": "BMW Individual extended leather trim 'Merino' - Coffee"
-                        },
-                        {
-                            "topic": "Manhattan Metallic",
-                            "value": "BMW Individual extended leather trim 'Merino' - Coffee"
+                            "value": "Veganza Perforated - Castanea"
                         }
                     ]
                 },
@@ -945,24 +400,19 @@
                     "details": [
                         {
                             "topic": "Publication Date",
-                            "value": "17 November 2026"
+                            "value": "24 November 2026"
                         },
                         {
                             "topic": "Local package code",
-                            "value": "-"
+                            "value": "(ZLH)"
                         }
                     ]
                 }
             ],
-            "images": {
-                "Skyscraper Grey Metallic": "images/X5_20260417_01_TH.asset.1779075010632/bmw_x5_xdrive50e_m_sport_skyscraper_grey_metallic.webp",
-                "Mineral White Metallic": "images/X5_20260417_01_TH.asset.1779075010632/bmw_x5_xdrive50e_m_sport_mineral_white_metallic.webp",
-                "Black Sapphire Metallic": "images/X5_20260417_01_TH.asset.1779075010632/bmw_x5_xdrive50e_m_sport_black_sapphire_metallic.webp",
-                "Manhattan Metallic": "images/X5_20260417_01_TH.asset.1779075010632/bmw_x5_xdrive50e_m_sport_manhattan_metallic.webp"
-            },
-            "image_status": "reused_same_gen"
+            "images": {},
+            "image_status": "new_model_scrape"
         }
     ],
-    "source_file": "X5-20261117-01_EN_1.pdf.asset.1796044871581.pdf",
-    "pdf_url": "https://www.bmw.co.th/content/dam/bmw/marketTH/bmw_co_th/X5-20261117-01_EN_1.pdf.asset.1796044871581.pdf"
+    "source_file": "iX1_L-20261112-01_PRO_EN.pdf.asset.1795581952734.pdf",
+    "pdf_url": "https://www.bmw.co.th/content/dam/bmw/marketTH/bmw_co_th/Topics/Specs/2025/iX1_L-20261112-01_PRO_EN.pdf.asset.1795581952734.pdf"
 }
