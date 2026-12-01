@@ -363,7 +363,12 @@ def detect_body_style(model_name: str, series_name: str = ""):
     return {
         "style": "default",
         "required": [],
-        "forbidden": []
+        "forbidden": [
+            "convertible", "cabrio", "g23", "g83",
+            "touring", "g21", "g61", "g81", "g99",
+            "gran coupe", "gran coupé", "g26", "g16", "f74",
+            "gran sedan", "g28"
+        ]
     }
 
 def normalize_color_name(name: str) -> str:
@@ -492,11 +497,81 @@ def is_confident_engine_match(engine_keyword, card_text, score):
     return all(tok in card_low for tok in specific_tokens)
 
 
-def evaluate_spec_guard(model_obj, engine_card_text="", page_text="", wheel_texts=None):
+def _parse_dimensions_triple(text):
+    """Extract (length, width, height) in mm from a string like '4,770 / 1,852 / 1,393' or '4770 มิลลิเมตร / 1852 มิลลิเมตร / 1393 มิลลิเมตร'."""
+    if not text:
+        return None
+    s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(text))
+    nums = [int(n) for n in re.findall(r"\b(\d{4})\b", s)]
+    if len(nums) >= 3:
+        l, w, h = nums[0], nums[1], nums[2]
+        if 3500 <= l <= 6000 and 1500 <= w <= 2300 and 1100 <= h <= 2100:
+            return (l, w, h)
+    return None
+
+
+async def extract_configurator_dimensions(page):
+    """Open 'ข้อมูลทางเทคนิค' / 'Technical data' modal once to read (L, W, H) in mm, then close it."""
+    try:
+        tech_btn = page.get_by_text("ข้อมูลทางเทคนิค")
+        if await tech_btn.count() == 0:
+            tech_btn = page.get_by_text("Technical data")
+        if await tech_btn.count() == 0:
+            return None
+
+        await tech_btn.first.click(force=True)
+        await asyncio.sleep(2.5)
+
+        lines = await page.evaluate("""() => {
+            const out = [];
+            function collect(root) {
+                if (!root) return;
+                const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+                let node;
+                while (node = walker.nextNode()) {
+                    const t = (node.nodeValue || '').trim();
+                    if (t) out.push(t);
+                }
+                const all = root.querySelectorAll ? Array.from(root.querySelectorAll('*')) : [];
+                for (const el of all) {
+                    if (el.shadowRoot) collect(el.shadowRoot);
+                }
+            }
+            collect(document.body);
+            return out;
+        }""")
+
+        dims = None
+        for idx, line in enumerate(lines):
+            low = line.lower()
+            if ("ยาว" in low and "กว้าง" in low and "สูง" in low) or ("length" in low and "width" in low and "height" in low):
+                window = " ".join(lines[idx:min(len(lines), idx + 4)])
+                dims = _parse_dimensions_triple(window)
+                if dims:
+                    break
+            if not dims and ("มิลลิเมตร" in low or "mm" in low) and "/" in line:
+                cand = _parse_dimensions_triple(line)
+                if cand:
+                    dims = cand
+                    break
+
+        try:
+            await page.keyboard.press("Escape")
+            await asyncio.sleep(0.8)
+        except Exception:
+            pass
+        return dims
+    except Exception as e:
+        print(f"  [SPEC GUARD] Technical data dimensions check skipped: {e}")
+        return None
+
+
+def evaluate_spec_guard(model_obj, engine_card_text="", page_text="", wheel_texts=None, observed_dimensions=None):
     """
-    Model-agnostic Spec Guard preventing LCI specsheets from scraping Pre-LCI configurator images:
+    Model-agnostic Spec Guard preventing LCI or cross-body specsheets from scraping mismatched configurator images:
       1. Compare specsheet powertrain output (kW / hp) against selected engine card / summary text.
       2. Compare specsheet wheel inch size(s) against exposed configurator wheel swatches.
+      3. Compare specsheet dimensions (L / W / H in mm) against configurator Technical Data modal.
     Fails open gracefully when the configurator UI does not expose comparable figures.
     """
     if not model_obj:
@@ -505,6 +580,7 @@ def evaluate_spec_guard(model_obj, engine_card_text="", page_text="", wheel_text
     power_profile = extract_powertrain_metrics(model_obj)
     fp = extract_visual_fingerprint(model_obj)
     expected_inches = (fp.get("wheels_core") or {}).get("inch_sizes") or []
+    expected_dims = _parse_dimensions_triple(fp.get("dimensions") or "")
 
     obs_power = extract_configurator_power_metrics(engine_card_text)
     if not obs_power["kw_values"] and not obs_power["hp_values"] and page_text:
@@ -545,6 +621,19 @@ def evaluate_spec_guard(model_obj, engine_card_text="", page_text="", wheel_text
                 "observed_wheel_inches": obs_inches,
             }
 
+    if expected_dims and observed_dimensions:
+        diffs = [abs(a - b) for a, b in zip(expected_dims, observed_dimensions)]
+        if max(diffs) > 15:
+            return {
+                "passed": False,
+                "reason": (
+                    f"Dimensions L/W/H mismatch: specsheet={expected_dims} mm, "
+                    f"configurator={observed_dimensions} mm (max_diff={max(diffs)} mm)"
+                ),
+                "expected_dimensions": expected_dims,
+                "observed_dimensions": observed_dimensions,
+            }
+
     return {
         "passed": True,
         "reason": "Spec Guard checks passed",
@@ -552,6 +641,8 @@ def evaluate_spec_guard(model_obj, engine_card_text="", page_text="", wheel_text
         "observed_power": obs_power,
         "expected_wheel_inches": expected_inches,
         "observed_wheel_inches": obs_inches,
+        "expected_dimensions": expected_dims,
+        "observed_dimensions": observed_dimensions,
     }
 
 
@@ -608,7 +699,7 @@ def mirror_updates_to_en(th_data, en_file="bmw_master_specs_en.json"):
         json.dump(en_data, f, ensure_ascii=False, indent=4)
     return True
 
-async def discover_configurator_url(page, series_name, model_name):
+async def discover_configurator_urls(page, series_name, model_name):
     url = "https://configure.bmw.co.th/"
     print(f"  [DISCOVERY] Navigating to portal {url} to find: '{series_name}' | '{model_name}'...")
     await page.goto(url, timeout=90000)
@@ -653,8 +744,7 @@ async def discover_configurator_url(page, series_name, model_name):
     target_id = clean_series.replace("series", "").strip()
     body_info = detect_body_style(model_name, series_name)
     
-    best_href = None
-    best_score = 0
+    scored_candidates = []
     seen_hrefs = set()
     
     print(f"  [DISCOVERY] Target Identifier: '{target_id}', Body Style: '{body_info['style']}'")
@@ -699,21 +789,27 @@ async def discover_configurator_url(page, series_name, model_name):
                 if any(req in full_candidate for req in body_info["required"]):
                     score += 150
                     
-            # Conflict Penalty Guard: strictly eliminate cross-body matches (e.g., Convertible when searching Coupé)
+            # Conflict Penalty Guard: strictly eliminate cross-body matches (e.g., Convertible when searching Coupé/default)
             if body_info["forbidden"]:
                 if any(forbid in full_candidate for forbid in body_info["forbidden"]):
                     score -= 500
                 
-            if score > best_score:
-                best_score = score
-                best_href = href
-            
-    if best_href and best_score >= 80:
-        print(f"  [DISCOVERY] Best matched configurator URL for '{model_name}' is: {best_href} (Score: {best_score})")
-        return best_href
+            if score >= 80:
+                scored_candidates.append((score, len(tokens), href))
+
+    scored_candidates.sort(key=lambda x: (-x[0], x[1]))
+    urls = [href for _, _, href in scored_candidates]
+    if urls:
+        print(f"  [DISCOVERY] Found {len(urls)} candidate URL(s) for '{model_name}': {[(s, u) for s, _, u in scored_candidates[:4]]}")
+        return urls
         
-    print(f"  [DISCOVERY] [WARNING] Could not find confident dynamic link for '{model_name}' (Best score: {best_score}).")
-    return None
+    print(f"  [DISCOVERY] [WARNING] Could not find confident dynamic link for '{model_name}'.")
+    return []
+
+
+async def discover_configurator_url(page, series_name, model_name):
+    urls = await discover_configurator_urls(page, series_name, model_name)
+    return urls[0] if urls else None
 
 def log_scraper_warning(model_name, best_score, best_candidate):
     warnings_file = "scratch/scraper_warnings.json"
@@ -898,11 +994,12 @@ async def scrape_model_paintworks_with_status(page, config, model_name, model_ob
     except Exception as e:
         print(f"  [VALIDATION] [WARNING] Error checking model header element: {e}. Proceeding.")
 
-    # Strict Body Style Conflict Guard
+    # Strict Body Style Conflict Guard (URL + Header + Selected Engine Card)
     body_info = detect_body_style(model_name)
+    selected_card_lower = (selected_card_text or "").lower()
     for forbid_kw in body_info["forbidden"]:
-        if forbid_kw in current_url or forbid_kw in header_text_clean:
-            print(f"  [BODY GUARD REJECTED] Page URL or header matches forbidden term '{forbid_kw}' for target '{model_name}' (Body Style: {body_info['style']})! Aborting.")
+        if forbid_kw in current_url or forbid_kw in header_text_clean or forbid_kw in selected_card_lower:
+            print(f"  [BODY GUARD REJECTED] Page URL/header/card matches forbidden term '{forbid_kw}' for target '{model_name}' (Body Style: {body_info['style']})! Aborting.")
             return {}, {"status": STATUS_PENDING_CONFIGURATOR, "reason": f"body_guard:{forbid_kw}"}
 
     # Collect wheel swatch labels for Spec Guard if wheels tab is available
@@ -923,15 +1020,21 @@ async def scrape_model_paintworks_with_status(page, config, model_name, model_ob
     except Exception as wh_err:
         print(f"  [SPEC GUARD] Wheel tab check skipped: {wh_err}")
 
-    # Model-Agnostic Spec Guard (Power kW/hp + Wheel inches) against Pre-LCI traps
+    # Collect L/W/H dimensions from Technical Data modal (Zero-Keyword Body-Style & Generation Guard)
+    observed_dimensions = await extract_configurator_dimensions(page)
+    if observed_dimensions:
+        print(f"  [SPEC GUARD] Configurator Technical Data L/W/H: {observed_dimensions} mm")
+
+    # Model-Agnostic Spec Guard (Power kW/hp + Wheel inches + Dimensions L/W/H)
     spec_guard = evaluate_spec_guard(
         model_obj,
         engine_card_text=selected_card_text,
         page_text=active_summary_text,
         wheel_texts=wheel_texts,
+        observed_dimensions=observed_dimensions,
     )
     if not spec_guard["passed"]:
-        print(f"  [SPEC GUARD REJECTED] {spec_guard['reason']}! Halting to avoid scraping Pre-LCI images.")
+        print(f"  [SPEC GUARD REJECTED] {spec_guard['reason']}! Halting to avoid scraping mismatched/Pre-LCI images.")
         return {}, {"status": STATUS_PENDING_CONFIGURATOR, "reason": spec_guard["reason"]}
     print(f"  [SPEC GUARD PASSED] {spec_guard['reason']}")
 
@@ -1252,40 +1355,48 @@ async def main():
                 
             config["image_dir"] = f"images/{clean_pdf}"
             
-            # Resolve base_url dynamically if not present
-            if "base_url" not in config or not config["base_url"]:
+            # Resolve candidate base_urls dynamically if not present
+            candidate_urls = []
+            if "base_url" in config and config["base_url"]:
+                candidate_urls = [config["base_url"]]
+            else:
                 print(f"\n  [DISCOVERY] No base_url for {model_name}. Attempting dynamic discovery...")
-                discovered_url = await discover_configurator_url(page, series_name, model_name)
-                if discovered_url:
-                    config["base_url"] = discovered_url
-                else:
+                candidate_urls = await discover_configurator_urls(page, series_name, model_name)
+                if not candidate_urls:
                     print(f"  [PENDING CONFIGURATOR] Could not discover configurator URL for '{model_name}'. Marking pending_configurator.")
                     apply_pending_configurator_status(model)
                     continue
 
-            print(f"\n==================================================")
-            print(f"SCRAPING IMAGES FOR: {model_name}")
-            print(f"  [PDF SOURCE]: {series_obj.get('pdf_source')}")
-            print(f"  [BASE URL]: {config['base_url']}")
-            print(f"  [OUTPUT DIR]: {config['image_dir']}")
-            print(f"==================================================")
+            images_dict = {}
+            status_info = {"status": STATUS_PENDING_CONFIGURATOR, "reason": "no_candidates_matched"}
+            for cand_idx, cand_url in enumerate(candidate_urls, 1):
+                config["base_url"] = cand_url
+                print(f"\n==================================================")
+                print(f"SCRAPING IMAGES FOR: {model_name} (Candidate {cand_idx}/{len(candidate_urls)})")
+                print(f"  [PDF SOURCE]: {series_obj.get('pdf_source')}")
+                print(f"  [BASE URL]: {config['base_url']}")
+                print(f"  [OUTPUT DIR]: {config['image_dir']}")
+                print(f"==================================================")
 
-            try:
-                images_dict, status_info = await scrape_model_paintworks_with_status(page, config, model_name, model)
-                images_dict = resolve_unmapped_paints(model, images_dict)
+                try:
+                    images_dict, status_info = await scrape_model_paintworks_with_status(page, config, model_name, model)
+                    images_dict = resolve_unmapped_paints(model, images_dict)
+                    if images_dict:
+                        break
+                    print(f"  [CANDIDATE {cand_idx} REJECTED] reason={status_info.get('reason')}. Trying next candidate if available...")
+                except Exception as e:
+                    print(f"[ERROR] Failed to scrape {model_name} on {cand_url}: {e}")
+                    status_info = {"status": STATUS_PENDING_CONFIGURATOR, "reason": str(e)}
 
-                if images_dict:
-                    complete = apply_scraped_images_status(model, images_dict)
-                    print(
-                        f"Successfully scraped and mapped {len(images_dict)} images for {model_name} "
-                        f"(image_status={model.get('image_status')}, complete={complete})."
-                    )
-                else:
-                    apply_pending_configurator_status(model)
-                    print(f"[PENDING CONFIGURATOR] {model_name} deferred (reason={status_info.get('reason')}).")
-            except Exception as e:
-                print(f"[ERROR] Failed to scrape {model_name}: {e}")
+            if images_dict:
+                complete = apply_scraped_images_status(model, images_dict)
+                print(
+                    f"Successfully scraped and mapped {len(images_dict)} images for {model_name} "
+                    f"(image_status={model.get('image_status')}, complete={complete})."
+                )
+            else:
                 apply_pending_configurator_status(model)
+                print(f"[PENDING CONFIGURATOR] {model_name} deferred (reason={status_info.get('reason')}).")
 
         await browser.close()
 

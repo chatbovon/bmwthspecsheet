@@ -185,40 +185,46 @@ def run_batch_extraction(lang="th", target_file=None):
             from mineru_extractor import run_extraction_pipeline
             run_extraction_pipeline(pdf_path, temp_json, lang)
 
-            # Load the extracted result
+            # Load the extracted result (dict for single brochure, list[dict] for multi-brochure PDF)
             if os.path.exists(temp_json):
                 with open(temp_json, "r", encoding="utf-8") as f:
-                    result = json.load(f)
+                    raw_result = json.load(f)
 
-                # Ensure pdf_source and source_file are set
-                result["pdf_source"] = filename
-                result["source_file"] = filename
+                result_entries = raw_result if isinstance(raw_result, list) else [raw_result]
 
                 # Look up live web pdf_url if available
+                live_pdf_url = None
                 url_map_file = os.path.join(WORKSPACE_DIR, "scratch", "live_web_pdf_urls.json")
                 if os.path.exists(url_map_file):
                     try:
                         with open(url_map_file, "r", encoding="utf-8") as uf:
                             url_map = json.load(uf)
                         if filename in url_map:
-                            result["pdf_url"] = url_map[filename]
+                            live_pdf_url = url_map[filename]
                     except Exception as url_err:
                         print(f"[BATCH WARNING] Failed to load pdf_url from {url_map_file}: {url_err}")
 
-                # Model-agnostic visual-fingerprint update classification (Cases 2/3/4)
-                apply_classification_to_result(
-                    result=result,
-                    master_specs=master_specs,
-                    custom_specs=custom_specs,
-                    filename=filename,
-                    target_file=target_file,
-                )
+                for entry in result_entries:
+                    # Ensure pdf_source and source_file are set
+                    entry["pdf_source"] = filename
+                    entry["source_file"] = filename
+                    if live_pdf_url:
+                        entry["pdf_url"] = live_pdf_url
 
-                # If target_file is specified, replace the existing entry
+                    # Model-agnostic visual-fingerprint update classification (Cases 2/3/4)
+                    apply_classification_to_result(
+                        result=entry,
+                        master_specs=master_specs,
+                        custom_specs=custom_specs,
+                        filename=filename,
+                        target_file=target_file,
+                    )
+
+                # If target_file is specified, replace all existing entries for this pdf_source
                 if target_file:
                     master_specs = [item for item in master_specs if item.get("pdf_source") != filename]
 
-                master_specs.append(result)
+                master_specs.extend(result_entries)
                 success_count += 1
 
                 # Save back to master catalog immediately
@@ -227,7 +233,7 @@ def run_batch_extraction(lang="th", target_file=None):
 
                 # Save compatibility file
                 with open(compat_file, 'w', encoding='utf-8') as f:
-                    json.dump(result, f, ensure_ascii=False, indent=4)
+                    json.dump(result_entries[-1] if result_entries else {}, f, ensure_ascii=False, indent=4)
 
                 print(f"[BATCH] Successfully processed and saved: {filename}")
                 

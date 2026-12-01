@@ -1520,22 +1520,22 @@ def apply_recovery_and_healing_rules(final_output: dict, source_pdf_path: str, l
                     detail["value"] = "■"
 
     # ─── 5. Whitespace, LaTeX & Quote Normalization for Topics and Values ─────────
+    def _clean_co2_latex(text: str) -> str:
+        # Handle both literal \text{CO}_2 and JSON-unescaped tab (\t -> whitespace) + ext{CO}_2
+        s = re.sub(r'\$\s*(?:\\?t|\s)*ext\{CO\}_\{?2\}?\s*\$', 'CO₂', text)
+        s = re.sub(r'(?:\\text|ext)\{CO\}_\{?2\}?', 'CO₂', s)
+        return re.sub(r'\s+', ' ', s).strip()
+
     for model in final_output.get("models", []):
         for spec in model.get("specifications", []):
             if isinstance(spec.get("category"), str):
-                c_name = re.sub(r'\$\s*\\text\{CO\}_2\s*\$', 'CO2', spec["category"])
-                c_name = re.sub(r'\\text\{CO\}_2', 'CO2', c_name)
-                spec["category"] = re.sub(r'\s+', ' ', c_name).strip()
+                spec["category"] = _clean_co2_latex(spec["category"])
             for detail in spec.get("details", []):
                 if isinstance(detail.get("topic"), str):
-                    t_name = re.sub(r'\$\s*\\text\{CO\}_2\s*\$', 'CO2', detail["topic"])
-                    t_name = re.sub(r'\\text\{CO\}_2', 'CO2', t_name)
-                    detail["topic"] = re.sub(r'\s+', ' ', t_name).strip()
+                    detail["topic"] = _clean_co2_latex(detail["topic"])
                 val = detail.get("value")
                 if isinstance(val, str) and val not in ("■", "-"):
-                    cleaned_val = re.sub(r'\$\s*\\text\{CO\}_2\s*\$', 'CO2', val)
-                    cleaned_val = re.sub(r'\\text\{CO\}_2', 'CO2', cleaned_val)
-                    cleaned_val = re.sub(r'\s+', ' ', cleaned_val).strip()
+                    cleaned_val = _clean_co2_latex(val)
                     cleaned_val = cleaned_val.replace('‘', "'").replace('’', "'").replace('“', '"').replace('”', '"')
                     detail["value"] = cleaned_val
 
@@ -1554,6 +1554,30 @@ def apply_recovery_and_healing_rules(final_output: dict, source_pdf_path: str, l
                     continue
                 cleaned_details.append(detail)
             spec["details"] = cleaned_details
+
+    # ─── 7. Deduplicate Identical Topics Within Same Category ─────────────────────
+    # Resolves Stage 0 OCR typo + Pre-Stage 1 Harmonizer insertion + Stage 1 Proofreader
+    # correction leaving two identical topics in the same category.
+    for model in final_output.get("models", []):
+        for spec in model.get("specifications", []):
+            seen_topics = {}
+            deduped_details = []
+            for detail in spec.get("details", []):
+                norm_topic = re.sub(r'\s+', ' ', str(detail.get("topic") or "")).strip().lower()
+                if not norm_topic:
+                    deduped_details.append(detail)
+                    continue
+                if norm_topic in seen_topics:
+                    prev = seen_topics[norm_topic]
+                    prev_val = str(prev.get("value") or "").strip()
+                    curr_val = str(detail.get("value") or "").strip()
+                    if prev_val in ("", "-", "–", "—", "None") and curr_val not in ("", "-", "–", "—", "None"):
+                        prev["value"] = detail.get("value")
+                    print(f"[STAGE 4 HEALING] Deduplicated topic '{detail.get('topic')}' in '{spec.get('category')}'")
+                    continue
+                seen_topics[norm_topic] = detail
+                deduped_details.append(detail)
+            spec["details"] = deduped_details
 
 
 def section_4_json_assembler(specs_json: dict, paint_json: dict, source_pdf_path: str, lang_code: str = "th") -> dict:
@@ -1652,50 +1676,154 @@ def section_4_json_assembler(specs_json: dict, paint_json: dict, source_pdf_path
     return final_output
 
 
-def run_extraction_pipeline(pdf_path: str, output_json_path: str, lang: str = "th") -> dict:
+def detect_brochure_page_ranges(pdf_path: str) -> list[tuple[int, int]]:
+    """
+    Pure generic multi-brochure detector.
+    Scans every page of a PDF to find brochure start pages ("TECHNICAL DATA" /
+    "รายละเอียดด้านเทคนิค" / "ข้อมูลทางเทคนิค" near the top of the page).
+    If a single PDF stitches multiple brochures together (e.g. a 9-page *_ALL_*.pdf
+    containing pages 1-5 and pages 6-9), returns one (start_idx, end_idx) inclusive
+    0-based range per sub-brochure. Otherwise returns [(0, num_pages - 1)].
+    """
+    page_texts = []
+    try:
+        import pymupdf
+        with pymupdf.open(pdf_path) as doc:
+            for page in doc:
+                page_texts.append(page.get_text("text") or "")
+    except Exception:
+        reader = pypdf.PdfReader(pdf_path)
+        for page in reader.pages:
+            page_texts.append(page.extract_text() or "")
+
+    total_pages = len(page_texts)
+    if total_pages <= 5:
+        return [(0, total_pages - 1)] if total_pages > 0 else []
+
+    start_pattern = re.compile(
+        r"(TECHNICAL\s+DATA|รายละเอียดด้านเทคนิค|ข้อมูลทางเทคนิค)",
+        re.IGNORECASE,
+    )
+    start_pages = []
+    for idx, txt in enumerate(page_texts):
+        head = _normalize_pua(txt[:600])
+        if start_pattern.search(head):
+            start_pages.append(idx)
+
+    if len(start_pages) <= 1:
+        return [(0, total_pages - 1)]
+
+    # Ensure page 0 is covered if the first detected start page is > 0
+    if start_pages[0] != 0:
+        start_pages.insert(0, 0)
+
+    ranges = []
+    for i, start_idx in enumerate(start_pages):
+        end_idx = (start_pages[i + 1] - 1) if (i + 1 < len(start_pages)) else (total_pages - 1)
+        if end_idx >= start_idx:
+            ranges.append((start_idx, end_idx))
+    return ranges
+
+
+def _split_pdf_to_sub_pdfs(pdf_path: str, page_ranges: list[tuple[int, int]]) -> list[str]:
+    """Splits a multi-brochure PDF into temporary sub-PDFs, one per brochure page range."""
+    reader = pypdf.PdfReader(pdf_path)
+    base_stem = os.path.splitext(os.path.basename(pdf_path))[0]
+    temp_dir = tempfile.mkdtemp(prefix="bmw_sub_brochures_")
+    sub_paths = []
+    for part_idx, (start_p, end_p) in enumerate(page_ranges, 1):
+        writer = pypdf.PdfWriter()
+        for p_idx in range(start_p, end_p + 1):
+            writer.add_page(reader.pages[p_idx])
+        sub_name = f"{base_stem}__part{part_idx}_p{start_p + 1}-{end_p + 1}.pdf"
+        sub_path = os.path.join(temp_dir, sub_name)
+        with open(sub_path, "wb") as f:
+            writer.write(f)
+        sub_paths.append(sub_path)
+    return sub_paths
+
+
+def _run_single_brochure_pipeline(pdf_path: str, lang: str = "th", original_pdf_path: str = None) -> dict:
+    """Runs the 4-Stage Hybrid Multimodal Pipeline on a single <=5-page brochure PDF."""
+    orig_path = original_pdf_path or pdf_path
+
+    # Stage 0: MinerU
+    raw_md = run_mineru_stage(pdf_path, lang_code=lang)
+
+    # Pre-Stage 1: Table Harmonizer (Dangling text & native PDF sequence reconciliation)
+    harmonized_md = pre_stage_1_table_harmonizer(raw_md, pdf_path, lang_code=lang)
+
+    # Stage 1: Multimodal Proofreader
+    cleaned_md = section_1_multimodal_proofreader(harmonized_md, pdf_path, lang_code=lang)
+
+    # Partition tables
+    specs_md, paint_md = split_cleaned_markdown(cleaned_md)
+    print(f"[SPLIT] Cleaned Markdown partitioned: Specs ({len(specs_md)} chars), Paint ({len(paint_md)} chars)")
+
+    # Stage 2: Specs JSON Extractor
+    partial_specs = section_2_specs_extractor(specs_md, lang_code=lang)
+
+    # Stage 3: Paintwork Extractor
+    partial_paint = section_3_paint_extractor(paint_md, lang_code=lang)
+
+    # Stage 4: Assembler & Rule Injections (reads footers from sub-brochure pdf_path)
+    final_json = section_4_json_assembler(partial_specs, partial_paint, pdf_path, lang_code=lang)
+    final_json["pdf_source"] = os.path.basename(orig_path)
+
+    # Apply Manual Overrides if configured (matched against original PDF basename)
+    try:
+        from manual_override_manager import apply_overrides
+        pdf_basename = os.path.basename(orig_path)
+        for model in final_json.get("models", []):
+            apply_overrides(pdf_basename, model)
+    except Exception as oe:
+        print(f"[WARNING] Manual overrides check: {oe}")
+
+    return final_json
+
+
+def run_extraction_pipeline(pdf_path: str, output_json_path: str, lang: str = "th"):
     """
     Main Production Entrypoint called by batch_extractor.py and CI/CD workflows.
     Runs the 4-Stage Hybrid Multimodal Cross-Referencing Pipeline.
+    Automatically detects multi-brochure PDFs (>5 pages with multiple TECHNICAL DATA
+    sections) and extracts each sub-brochure independently into a list of series dicts.
     """
     print(f"\n=================================================================")
     print(f"[START] Hybrid Multimodal Pipeline: {os.path.basename(pdf_path)} ({lang.upper()})")
     print(f"=================================================================")
     t_total = time.time()
-    
-    # Stage 0: MinerU
-    raw_md = run_mineru_stage(pdf_path, lang_code=lang)
-    
-    # Pre-Stage 1: Table Harmonizer (Dangling text & native PDF sequence reconciliation)
-    harmonized_md = pre_stage_1_table_harmonizer(raw_md, pdf_path, lang_code=lang)
-    
-    # Stage 1: Multimodal Proofreader
-    cleaned_md = section_1_multimodal_proofreader(harmonized_md, pdf_path, lang_code=lang)
-    
-    # Partition tables
-    specs_md, paint_md = split_cleaned_markdown(cleaned_md)
-    print(f"[SPLIT] Cleaned Markdown partitioned: Specs ({len(specs_md)} chars), Paint ({len(paint_md)} chars)")
-    
-    # Stage 2: Specs JSON Extractor
-    partial_specs = section_2_specs_extractor(specs_md, lang_code=lang)
-    
-    # Stage 3: Paintwork Extractor
-    partial_paint = section_3_paint_extractor(paint_md, lang_code=lang)
-    
-    # Stage 4: Assembler & Rule Injections
-    final_json = section_4_json_assembler(partial_specs, partial_paint, pdf_path, lang_code=lang)
-    
-    # Apply Manual Overrides if configured
-    try:
-        from manual_override_manager import apply_overrides
-        pdf_basename = os.path.basename(pdf_path)
-        for model in final_json.get("models", []):
-            apply_overrides(pdf_basename, model)
-    except Exception as oe:
-        print(f"[WARNING] Manual overrides check: {oe}")
-        
+
+    page_ranges = detect_brochure_page_ranges(pdf_path)
+    if len(page_ranges) > 1:
+        print(f"[MULTI-BROCHURE] Detected {len(page_ranges)} separate brochures in {os.path.basename(pdf_path)}: "
+              f"{[(s + 1, e + 1) for s, e in page_ranges]}")
+        sub_paths = _split_pdf_to_sub_pdfs(pdf_path, page_ranges)
+        results = []
+        try:
+            for part_idx, sub_path in enumerate(sub_paths, 1):
+                s_p, e_p = page_ranges[part_idx - 1]
+                print(f"\n--- [SUB-BROCHURE {part_idx}/{len(sub_paths)}] Pages {s_p + 1}-{e_p + 1}: {os.path.basename(sub_path)} ---")
+                part_result = _run_single_brochure_pipeline(sub_path, lang=lang, original_pdf_path=pdf_path)
+                results.append(part_result)
+        finally:
+            import shutil
+            if sub_paths:
+                shutil.rmtree(os.path.dirname(sub_paths[0]), ignore_errors=True)
+
+        with open(output_json_path, "w", encoding="utf-8") as f:
+            json.dump(results, f, ensure_ascii=False, indent=4)
+
+        elapsed = time.time() - t_total
+        total_models = sum(len(r.get("models", [])) for r in results)
+        print(f"\n[FINISHED] Multi-Brochure Execution ({len(results)} sets, {total_models} models) in {elapsed:.2f}s -> {output_json_path}")
+        return results
+
+    final_json = _run_single_brochure_pipeline(pdf_path, lang=lang, original_pdf_path=pdf_path)
+
     with open(output_json_path, "w", encoding="utf-8") as f:
         json.dump(final_json, f, ensure_ascii=False, indent=4)
-        
+
     elapsed = time.time() - t_total
     print(f"\n[FINISHED] Complete Hybrid Multimodal Execution in {elapsed:.2f}s -> {output_json_path}")
     return final_json
