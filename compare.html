@@ -1667,6 +1667,32 @@
             }
         }
 
+        /* Single-Model Summary Mode Layout Polish */
+        body.single-model-mode table {
+            table-layout: fixed;
+            width: 100%;
+        }
+        body.single-model-mode thead th:first-child,
+        body.single-model-mode tbody td:first-child {
+            width: 38%;
+        }
+        body.single-model-mode thead th:nth-child(2),
+        body.single-model-mode tbody td:nth-child(2) {
+            width: 62%;
+        }
+        @media (max-width: 768px) {
+            body.single-model-mode thead th:first-child,
+            body.single-model-mode tbody td:first-child {
+                width: 44% !important;
+                min-width: 0 !important;
+            }
+            body.single-model-mode thead th:nth-child(2),
+            body.single-model-mode tbody td:nth-child(2) {
+                width: 56% !important;
+                min-width: 0 !important;
+            }
+        }
+
         /* Print Header Banner (Hidden on screen) */
         .print-header-banner {
             display: none;
@@ -2255,13 +2281,16 @@
             btnPrintCancel: "ยกเลิก",
             printBrandTitle: "BMW Thailand • Dynamic Specsheet Comparator",
             printDocSubtitle: "รายงานเปรียบเทียบสเปกข้ามรุ่น (Multi-Model Comparison)",
+            printDocSubtitleSingle: "สรุปจุดเด่นและข้อมูลสเปกรถยนต์ (Vehicle Highlights Summary)",
             printTimestampPrefix: "พิมพ์เมื่อ: ",
             printFilterPrefix: "โหมด: ",
             printSummaryCount: "กำลังเปรียบเทียบรถ {count} คัน",
+            printSummarySingle: "กำลังสรุปจุดเด่นรถ 1 รุ่น ({name})",
             generatingImageToast: "⏳ กำลังสร้างรูปภาพ A4 ความละเอียดสูง...",
             imageSavedToast: "✅ บันทึกรูปภาพ A4 เรียบร้อยแล้ว!",
             imageSaveError: "⚠️ ไม่สามารถสร้างรูปภาพได้ กรุณาลองใหม่อีกครั้ง",
             slotsBarTitle: "🚗 เลือกรุ่นรถเปรียบเทียบ",
+            slotsBarTitleSingle: "✨ สรุปจุดเด่นรถยนต์ (1 รุ่น)",
             hideSlotsText: "ซ่อนการ์ดรถ",
             showSlotsText: "แสดงการ์ดรถ",
             swipeHint: "👉 เลื่อนตารางแนวนอน เพื่อดูรุ่นถัดไป",
@@ -2272,7 +2301,7 @@
         },
         en: {
             pageTitle: "BMW Multi-Model Diff Comparator",
-            pageSubtitle: "Custom Multi-Model Comparison (2-4 Vehicles) with Difference Highlighting",
+            pageSubtitle: "Single-Model Summary & Multi-Model Comparison (1-4 Vehicles)",
             linkActive: "⚡ Active Specsheets",
             linkCustom: "📂 Archived Specsheets",
             searchPlaceholder: "🔍 Search specs/options... (e.g. seats, power, battery, dimensions)",
@@ -2331,13 +2360,16 @@
             btnPrintCancel: "Cancel",
             printBrandTitle: "BMW Thailand • Dynamic Specsheet Comparator",
             printDocSubtitle: "Multi-Model Specification Comparison Report",
+            printDocSubtitleSingle: "Vehicle Highlights & Specification Summary",
             printTimestampPrefix: "Printed on: ",
             printFilterPrefix: "Mode: ",
             printSummaryCount: "Comparing {count} vehicles",
+            printSummarySingle: "Single-Model Summary ({name})",
             generatingImageToast: "⏳ Generating high-resolution A4 image...",
             imageSavedToast: "✅ A4 Image saved successfully!",
             imageSaveError: "⚠️ Failed to generate image. Please try again.",
             slotsBarTitle: "🚗 Selected Models",
+            slotsBarTitleSingle: "✨ Vehicle Highlights Summary (1 Model)",
             hideSlotsText: "Hide Cards",
             showSlotsText: "Show Cards",
             swipeHint: "👉 Swipe horizontally to compare more models",
@@ -2848,7 +2880,11 @@
         }
         const barTitle = document.getElementById('slotsBarTitle');
         if (barTitle) {
-            barTitle.innerText = trans.slotsBarTitle || (currentLang === 'en' ? '🚗 Selected Models' : '🚗 เลือกรุ่นรถเปรียบเทียบ');
+            if (selectedModels.length === 1) {
+                barTitle.innerText = trans.slotsBarTitleSingle || (currentLang === 'en' ? '✨ Vehicle Highlights Summary (1 Model)' : '✨ สรุปจุดเด่นรถยนต์ (1 รุ่น)');
+            } else {
+                barTitle.innerText = trans.slotsBarTitle || (currentLang === 'en' ? '🚗 Selected Models' : '🚗 เลือกรุ่นรถเปรียบเทียบ');
+            }
         }
         const toggleBtnText = document.getElementById('toggleSlotsText');
         if (toggleBtnText) {
@@ -2882,6 +2918,20 @@
     function renderComparator() {
         const trans = TRANSLATIONS[currentLang];
         const selectedModels = selectedModelIds.map(id => getModelById(id)).filter(Boolean);
+        const isSingleMode = selectedModels.length === 1;
+
+        // Toggle Single-Model Summary Mode UI & auto-disable Diff Only when only 1 model is selected
+        document.body.classList.toggle('single-model-mode', isSingleMode);
+        const btnDiff = document.getElementById('btnDiffToggle');
+        if (isSingleMode) {
+            isDiffOnly = false;
+            if (btnDiff) {
+                btnDiff.classList.remove('active');
+                btnDiff.style.display = 'none';
+            }
+        } else if (btnDiff) {
+            btnDiff.style.display = '';
+        }
 
         // Parse footnotes
         parseAllFootnotes(selectedModels);
@@ -2898,7 +2948,7 @@
             const badgeClass = m.source === 'act' ? 'badge-active' : 'badge-custom';
             const badgeText = m.source === 'act' ? trans.badgeActive : trans.badgeCustom;
 
-            const removeBtnHtml = selectedModels.length > 2 
+            const removeBtnHtml = selectedModels.length > 1 
                 ? `<button class="btn-remove-slot" title="ลบคันนี้" onclick="removeModelSlot(${idx})">&times;</button>`
                 : '';
 
@@ -5825,9 +5875,9 @@
     // Search input listener
     document.getElementById('searchInput').addEventListener('input', applyFilters);
 
-    // Remove a model from comparison
+    // Remove a model from comparison (allows down to 1 model for Single-Model Summary Mode)
     function removeModelSlot(index) {
-        if (selectedModelIds.length <= 2) return;
+        if (selectedModelIds.length <= 1) return;
         selectedModelIds.splice(index, 1);
         saveTrayToLocalStorage();
         renderComparator();
@@ -5874,12 +5924,12 @@
             const raw = localStorage.getItem('bmw_compare_tray');
             if (raw) {
                 const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed) && parsed.length >= 2) {
+                if (Array.isArray(parsed) && parsed.length >= 1) {
                     const validIds = parsed.map(item => {
                         const m = getModelById(item);
                         return m ? m.id : null;
                     }).filter(Boolean);
-                    if (validIds.length >= 2) {
+                    if (validIds.length >= 1) {
                         return [...new Set(validIds)].slice(0, 4);
                     }
                 }
@@ -5965,13 +6015,13 @@
         }
     }
 
-    // Parse model IDs from URL (requires flatCatalog to be populated)
+    // Parse model IDs from URL (requires flatCatalog to be populated; supports 1-4 models)
     function parseUrlModels() {
         const params = new URLSearchParams(window.location.search);
         const modelsParam = params.get('models');
         if (modelsParam) {
             const ids = modelsParam.split(',').filter(id => getModelById(id));
-            if (ids.length >= 2) {
+            if (ids.length >= 1) {
                 selectedModelIds = ids.slice(0, 4);
                 return true;
             }
@@ -6313,12 +6363,14 @@
         const trans = TRANSLATIONS[currentLang];
         const selectedModels = selectedModelIds.map(id => getModelById(id)).filter(Boolean);
         
-        // Update summary text
-        const summaryText = trans.printSummaryCount.replace('{count}', selectedModels.length);
+        // Update summary text (Single-Model Summary vs Multi-Model Comparison)
+        const summaryText = selectedModels.length === 1
+            ? (trans.printSummarySingle || "Single-Model Summary ({name})").replace('{name}', selectedModels[0].modelName)
+            : trans.printSummaryCount.replace('{count}', selectedModels.length);
         document.getElementById('printModalSummaryText').innerText = summaryText;
 
         let filterText = trans.printFilterPrefix + (currentViewMode === 'smart' ? trans.viewModeSmart : trans.viewModeRaw);
-        if (isDiffOnly) {
+        if (isDiffOnly && selectedModels.length > 1) {
             filterText += ` • ${trans.diffOnlyText} (${totalDiffCount} ${trans.diffPointsSuffix})`;
         }
         if (isHideAllEmpty) {
@@ -6338,6 +6390,13 @@
     function updatePrintHeaderData() {
         const trans = TRANSLATIONS[currentLang];
         const selectedModels = selectedModelIds.map(id => getModelById(id)).filter(Boolean);
+        const isSingle = selectedModels.length === 1;
+
+        // Subtitle adapts to Single-Model Summary vs Multi-Model Comparison
+        const subEl = document.getElementById('printDocSubtitle');
+        if (subEl) {
+            subEl.innerText = isSingle ? (trans.printDocSubtitleSingle || trans.printDocSubtitle) : trans.printDocSubtitle;
+        }
         
         // Timestamp
         const now = new Date();
@@ -6348,10 +6407,10 @@
 
         // Filter status
         let filterDesc = trans.printFilterPrefix + (currentViewMode === 'smart' ? trans.viewModeSmart : trans.viewModeRaw);
-        if (isDiffOnly) {
+        if (isDiffOnly && !isSingle) {
             filterDesc += ` | ${trans.diffOnlyText} (${totalDiffCount} ${trans.diffPointsSuffix})`;
         }
-        filterDesc += ` | ${selectedModels.length} models`;
+        filterDesc += ` | ${selectedModels.length} ${selectedModels.length === 1 ? 'model' : 'models'}`;
         document.getElementById('printFilterStatus').innerText = filterDesc;
     }
 
@@ -6445,7 +6504,10 @@
             titleRow.getCell(1).alignment = { horizontal: 'left', vertical: 'middle' };
 
             // Row 2: Subtitle
-            const subRow = worksheet.addRow([trans.printDocSubtitle || "Multi-Model Specification Comparison Report"]);
+            const excelSubtitle = selectedModels.length === 1
+                ? (trans.printDocSubtitleSingle || "Vehicle Highlights & Specification Summary")
+                : (trans.printDocSubtitle || "Multi-Model Specification Comparison Report");
+            const subRow = worksheet.addRow([excelSubtitle]);
             worksheet.mergeCells(`A2:${endColLetter}2`);
             subRow.height = 18;
             subRow.getCell(1).font = { name: 'Sarabun', size: 10, italic: true, color: { argb: 'FF64748B' } };

@@ -957,6 +957,7 @@
             compareBtnActive: "✓ กำลังเทียบ",
             compareTrayTitle: "เปรียบเทียบสเปก",
             compareTrayBtn: "เริ่มเปรียบเทียบ ↗",
+            compareSingleSummaryBtn: "แสดงข้อมูลสรุป ↗",
             compareTrayClear: "ล้างทั้งหมด",
             compareMinShort: "เลือกอีกอย่างน้อย 1 คัน",
             compareMaxLimit: "เลือกเปรียบเทียบได้สูงสุด 4 คันเท่านั้น",
@@ -983,6 +984,7 @@
             compareBtnActive: "✓ Comparing",
             compareTrayTitle: "Compare Specs",
             compareTrayBtn: "Compare Now ↗",
+            compareSingleSummaryBtn: "View Summary ↗",
             compareTrayClear: "Clear All",
             compareMinShort: "Select at least 2",
             compareMaxLimit: "Maximum 4 models can be compared",
@@ -1884,6 +1886,10 @@
             compareBtn.innerText = `${trans.compareTrayBtn} (${tray.length})`;
             const ids = tray.map(item => item.id).join(',');
             compareBtn.href = `compare.html?models=${ids}&lang=${currentLang}`;
+        } else if (tray.length === 1) {
+            compareBtn.classList.remove('disabled');
+            compareBtn.innerText = trans.compareSingleSummaryBtn || 'แสดงข้อมูลสรุป ↗';
+            compareBtn.href = `compare.html?models=${tray[0].id}&lang=${currentLang}`;
         } else {
             compareBtn.classList.add('disabled');
             compareBtn.innerText = trans.compareMinShort;
