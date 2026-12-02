@@ -691,7 +691,7 @@ def pre_stage_1_table_harmonizer(raw_md: str, pdf_path: str, lang_code: str = "t
 
                                 
                             all_cell_texts = [_simplify_text(html.unescape(re.sub(r'<[^>]+>', '', c))) for c in re.findall(r'<td[^>]*>(.*?)</td>', harmonized_md, flags=re.DOTALL)]
-                            if simp_c in all_cell_texts:
+                            if any(simp_c in cell_txt for cell_txt in all_cell_texts if cell_txt):
                                 continue
 
                                 
@@ -1578,6 +1578,36 @@ def apply_recovery_and_healing_rules(final_output: dict, source_pdf_path: str, l
                 seen_topics[norm_topic] = detail
                 deduped_details.append(detail)
             spec["details"] = deduped_details
+
+
+    # ─── 8. Remove Wrapped-Value Ghost Fragment Rows in Wheels & Tyres ───────────
+    # Guards against wrapped multi-line wheel/tyre descriptions (e.g. 'Y-spoke style, Bicolour')
+    # being misclassified as standalone '■' topic rows when the text already exists inside
+    # a wheel/tyre value cell across models in the same brochure.
+    wheel_value_pool = []
+    for model in final_output.get("models", []):
+        for spec in model.get("specifications", []):
+            cat_l = (spec.get("category") or "").lower()
+            if "wheel" in cat_l or "tyre" in cat_l or "ล้อ" in cat_l:
+                for detail in spec.get("details", []):
+                    val_str = str(detail.get("value") or "").strip()
+                    if val_str and val_str not in ("■", "-", "–", "—"):
+                        wheel_value_pool.append(_simplify_text(val_str))
+
+    if wheel_value_pool:
+        for model in final_output.get("models", []):
+            for spec in model.get("specifications", []):
+                cat_l = (spec.get("category") or "").lower()
+                if "wheel" in cat_l or "tyre" in cat_l or "ล้อ" in cat_l:
+                    kept = []
+                    for detail in spec.get("details", []):
+                        val_str = str(detail.get("value") or "").strip()
+                        simp_t = _simplify_text(str(detail.get("topic") or ""))
+                        if val_str in ("■", "-", "–", "—") and len(simp_t) >= 5 and any(simp_t in wv for wv in wheel_value_pool):
+                            print(f"[STAGE 4 HEALING] Removed wrapped-value ghost row '{detail.get('topic')}' from '{spec.get('category')}'")
+                            continue
+                        kept.append(detail)
+                    spec["details"] = kept
 
 
 def section_4_json_assembler(specs_json: dict, paint_json: dict, source_pdf_path: str, lang_code: str = "th") -> dict:
