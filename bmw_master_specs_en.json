@@ -39349,13 +39349,6 @@
             {
                 "model_name": "X5 xDrive30d M Sport",
                 "category": "WHEELS AND TYRES",
-                "topic": "Topic Count",
-                "type": "Cross-DB Discrepancy",
-                "reason": "Topic count mismatch in category 'WHEELS AND TYRES': English has 4 topics, Thai has 3 topics"
-            },
-            {
-                "model_name": "X5 xDrive30d M Sport",
-                "category": "WHEELS AND TYRES",
                 "topic": "ล้อ / Light alloy wheels",
                 "type": "Cross-DB Discrepancy",
                 "reason": "Topic name mismatch/ordering difference in category 'WHEELS AND TYRES' at position 1: English is 'Light alloy wheels' (mapped: 'light alloy wheels'), Thai is 'ล้อ' (mapped: 'ล้อ')"
@@ -39363,16 +39356,9 @@
             {
                 "model_name": "X5 xDrive30d M Sport",
                 "category": "WHEELS AND TYRES",
-                "topic": "ขนาดยาง / Y-spoke style, Bicolour",
+                "topic": "ยาง Runflat / Runflat tyres",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'WHEELS AND TYRES' at position 2: English is 'Y-spoke style, Bicolour' (mapped: 'y-spoke style, bicolour'), Thai is 'ขนาดยาง' (mapped: 'tyre size')"
-            },
-            {
-                "model_name": "X5 xDrive30d M Sport",
-                "category": "WHEELS AND TYRES",
-                "topic": "ยาง Runflat / Tyre size",
-                "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'WHEELS AND TYRES' at position 3: English is 'Tyre size' (mapped: 'tyre size'), Thai is 'ยาง Runflat' (mapped: 'ยาง runflat')"
+                "reason": "Topic name mismatch/ordering difference in category 'WHEELS AND TYRES' at position 3: English is 'Runflat tyres' (mapped: 'runflat tyres'), Thai is 'ยาง Runflat' (mapped: 'ยาง runflat')"
             },
             {
                 "model_name": "X5 xDrive30d M Sport",
@@ -40014,13 +40000,6 @@
             {
                 "model_name": "X5 xDrive50e M Sport",
                 "category": "WHEELS AND TYRES",
-                "topic": "Topic Count",
-                "type": "Cross-DB Discrepancy",
-                "reason": "Topic count mismatch in category 'WHEELS AND TYRES': English has 4 topics, Thai has 3 topics"
-            },
-            {
-                "model_name": "X5 xDrive50e M Sport",
-                "category": "WHEELS AND TYRES",
                 "topic": "ล้อ / Light alloy wheels",
                 "type": "Cross-DB Discrepancy",
                 "reason": "Topic name mismatch/ordering difference in category 'WHEELS AND TYRES' at position 1: English is 'Light alloy wheels' (mapped: 'light alloy wheels'), Thai is 'ล้อ' (mapped: 'ล้อ')"
@@ -40028,16 +40007,9 @@
             {
                 "model_name": "X5 xDrive50e M Sport",
                 "category": "WHEELS AND TYRES",
-                "topic": "ขนาดยาง / Y-spoke style, Bicolour",
+                "topic": "ยาง Runflat / Runflat tyres",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'WHEELS AND TYRES' at position 2: English is 'Y-spoke style, Bicolour' (mapped: 'y-spoke style, bicolour'), Thai is 'ขนาดยาง' (mapped: 'tyre size')"
-            },
-            {
-                "model_name": "X5 xDrive50e M Sport",
-                "category": "WHEELS AND TYRES",
-                "topic": "ยาง Runflat / Tyre size",
-                "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'WHEELS AND TYRES' at position 3: English is 'Tyre size' (mapped: 'tyre size'), Thai is 'ยาง Runflat' (mapped: 'ยาง runflat')"
+                "reason": "Topic name mismatch/ordering difference in category 'WHEELS AND TYRES' at position 3: English is 'Runflat tyres' (mapped: 'runflat tyres'), Thai is 'ยาง Runflat' (mapped: 'ยาง runflat')"
             },
             {
                 "model_name": "X5 xDrive50e M Sport",
