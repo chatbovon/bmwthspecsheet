@@ -2817,13 +2817,14 @@
             'sport', 'pro', 'professional', 'plus', 'adaptive', 'active', 'laser', 'matrix',
             'compound', 'ceramic', 'carbon', 'extended', 'performance', 'panorama', 'sky lounge',
             'memory', 'heating', 'heated', 'ventilated', 'ventilation', 'massage', 'surround',
+            'diamond', 'hifi', 'harman kardon', 'bowers & wilkins', 'stereo',
             'xdrive', 'sdrive', 'manual'
         ];
         for (const mod of EN_MODIFIERS) {
             const re = new RegExp(`\\b${mod.replace(/\s+/g, '\\s+')}\\b`, 'i');
             if (re.test(normA) !== re.test(normB)) return false;
         }
-        const TH_MODIFIERS = ['อัจฉริยะ', 'ระบายอากาศ', 'อุ่นเบาะ', 'นวด'];
+        const TH_MODIFIERS = ['อัจฉริยะ', 'ระบายอากาศ', 'อุ่นเบาะ', 'นวด', 'รอบทิศทาง'];
         for (const mod of TH_MODIFIERS) {
             if (normA.includes(mod) !== normB.includes(mod)) return false;
         }
