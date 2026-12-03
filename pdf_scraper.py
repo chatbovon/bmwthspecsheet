@@ -157,8 +157,10 @@ def scrape_target(target):
         nav_success = False
         for attempt in range(1, max_nav_retries + 1):
             try:
+                sep = "&" if "?" in url else "?"
+                fresh_url = f"{url}{sep}_cb={int(time.time())}"
                 print(f"1. กำลังเปิดหน้าเว็บ BMW Brochure (ครั้งที่ {attempt}/{max_nav_retries})...")
-                page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                page.goto(fresh_url, wait_until="domcontentloaded", timeout=60000)
                 
                 # Graceful wait for networkidle without throwing fatal error
                 try:

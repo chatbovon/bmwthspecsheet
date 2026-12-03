@@ -70,7 +70,30 @@ def load_live_web_prefixes(live_list_path, min_per_lang=MIN_HEALTHY_WEB_PER_LANG
     prefixes = {get_pdf_prefix(name) for name in filenames if get_pdf_prefix(name)}
     return prefixes, True
 
-def sync_database(db_path, active_prefixes, custom_prefixes, name_label="TH"):
+def _collect_active_model_names(db_path, active_prefixes):
+    """Collect normalized model names that are confirmed active in a catalog."""
+    names = set()
+    if not os.path.exists(db_path):
+        return names
+    try:
+        with open(db_path, "r", encoding="utf-8") as f:
+            catalog = json.load(f)
+        if not isinstance(catalog, list):
+            return names
+        for entry in catalog:
+            pdf_source = entry.get("pdf_source") or entry.get("source_file", "")
+            prefix = get_pdf_prefix(pdf_source)
+            if prefix and prefix in active_prefixes:
+                for model in entry.get("models", []):
+                    mn = (model.get("model_name") or "").strip().lower()
+                    if mn:
+                        names.add(mn)
+    except Exception:
+        pass
+    return names
+
+
+def sync_database(db_path, active_prefixes, custom_prefixes, name_label="TH", counterpart_active_models=None):
     if not os.path.exists(db_path):
         print(f"[ERROR] Database file {db_path} not found.")
         return
@@ -82,6 +105,7 @@ def sync_database(db_path, active_prefixes, custom_prefixes, name_label="TH"):
         print(f"[ERROR] Database {db_path} is not a JSON list.")
         return
 
+    counterpart_active_models = counterpart_active_models or set()
     clean_catalog = []
     preserved_count = 0
     archived_count = 0
@@ -103,11 +127,24 @@ def sync_database(db_path, active_prefixes, custom_prefixes, name_label="TH"):
             clean_catalog.append(entry)
             active_count += len(entry.get("models", []))
         elif prefix in custom_prefixes:
-            # Custom / Archived brochure explicitly stored in DIR_CUSTOM* on disk
-            for model in entry.get("models", []):
-                model["is_custom_archived"] = True
-            clean_catalog.append(entry)
-            archived_count += len(entry.get("models", []))
+            # Dual-Language Archive Guard: refuse to archive models that are STILL live in the counterpart language
+            entry_models = entry.get("models", [])
+            still_live_in_counterpart = any(
+                (m.get("model_name") or "").strip().lower() in counterpart_active_models
+                for m in entry_models
+            )
+            if still_live_in_counterpart:
+                print(f"[DUAL-LANG GUARD] Preserving {name_label} entry '{pdf_source}' as active because counterpart language is still live.")
+                for model in entry_models:
+                    model["is_custom_archived"] = False
+                clean_catalog.append(entry)
+                preserved_count += len(entry_models)
+            else:
+                # Custom / Archived brochure explicitly stored in DIR_CUSTOM* on disk
+                for model in entry_models:
+                    model["is_custom_archived"] = True
+                clean_catalog.append(entry)
+                archived_count += len(entry_models)
         else:
             # PDF not present on disk (e.g. .gitignored GDrive brochure or incomplete scrape);
             # preserve existing is_custom_archived status instead of falsely archiving active models.
@@ -121,7 +158,7 @@ def sync_database(db_path, active_prefixes, custom_prefixes, name_label="TH"):
     print(f"[COMPLETE] Database {db_path} synchronized:")
     print(f"  - Active models: {active_count}")
     print(f"  - Archived models (custom folder): {archived_count}")
-    print(f"  - Preserved models (missing local PDF): {preserved_count}")
+    print(f"  - Preserved models (missing local PDF / dual-lang guard): {preserved_count}")
 
 def main():
     print("=== STARTING DATABASE SYNCHRONIZATION AND PRUNING ===")
@@ -143,11 +180,15 @@ def main():
         print(f"[CIRCUIT BREAKER] Active prefixes count ({len(active_prefixes)}) is too low (< {MIN_HEALTHY_WEB_PER_LANG}). Aborting database sync.")
         return
 
+    # Pre-collect confirmed active model names in each language for Dual-Language Archive Guard
+    en_active_models = _collect_active_model_names(DB_EN_PATH, active_prefixes)
+    th_active_models = _collect_active_model_names(DB_TH_PATH, active_prefixes)
+
     # 2. Sync TH database
-    sync_database(DB_TH_PATH, active_prefixes, custom_prefixes, "TH")
+    sync_database(DB_TH_PATH, active_prefixes, custom_prefixes, "TH", counterpart_active_models=en_active_models)
 
     # 3. Sync EN database
-    sync_database(DB_EN_PATH, active_prefixes, custom_prefixes, "EN")
+    sync_database(DB_EN_PATH, active_prefixes, custom_prefixes, "EN", counterpart_active_models=th_active_models)
 
 if __name__ == "__main__":
     main()
