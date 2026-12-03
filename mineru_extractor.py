@@ -1555,27 +1555,29 @@ def apply_recovery_and_healing_rules(final_output: dict, source_pdf_path: str, l
                 cleaned_details.append(detail)
             spec["details"] = cleaned_details
 
-    # ─── 7. Deduplicate Identical Topics Within Same Category ─────────────────────
+    # ─── 7. Deduplicate Consecutive Identical Topics Within Same Category ─────────
     # Resolves Stage 0 OCR typo + Pre-Stage 1 Harmonizer insertion + Stage 1 Proofreader
-    # correction leaving two identical topics in the same category.
+    # correction leaving two adjacent identical topics in the same category, while
+    # preserving distinct non-adjacent rows that BMW Thailand printed with identical Thai wording.
     for model in final_output.get("models", []):
         for spec in model.get("specifications", []):
-            seen_topics = {}
+            prev_norm_topic = None
             deduped_details = []
             for detail in spec.get("details", []):
                 norm_topic = re.sub(r'\s+', ' ', str(detail.get("topic") or "")).strip().lower()
                 if not norm_topic:
                     deduped_details.append(detail)
+                    prev_norm_topic = None
                     continue
-                if norm_topic in seen_topics:
-                    prev = seen_topics[norm_topic]
+                if prev_norm_topic is not None and norm_topic == prev_norm_topic and deduped_details:
+                    prev = deduped_details[-1]
                     prev_val = str(prev.get("value") or "").strip()
                     curr_val = str(detail.get("value") or "").strip()
                     if prev_val in ("", "-", "–", "—", "None") and curr_val not in ("", "-", "–", "—", "None"):
                         prev["value"] = detail.get("value")
-                    print(f"[STAGE 4 HEALING] Deduplicated topic '{detail.get('topic')}' in '{spec.get('category')}'")
+                    print(f"[STAGE 4 HEALING] Deduplicated consecutive topic '{detail.get('topic')}' in '{spec.get('category')}'")
                     continue
-                seen_topics[norm_topic] = detail
+                prev_norm_topic = norm_topic
                 deduped_details.append(detail)
             spec["details"] = deduped_details
 

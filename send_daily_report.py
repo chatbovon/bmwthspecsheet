@@ -714,7 +714,7 @@ def generate_html_report(added_pdfs, removed_pdfs, missing_imgs, total_non_m, mo
           {missing_imgs_html}
           
           <!-- 3. Discrepancies -->
-          <h3 style="border-bottom: 2px solid #0b132b; padding-bottom: 5px; color: #0b132b;">3. 📐 TH / EN Specsheet Alignment Discrepancies</h3>
+          <h3 style="border-bottom: 2px solid #0b132b; padding-bottom: 5px; color: #0b132b;">3. &#128208; TH / EN Specsheet Alignment Discrepancies</h3>
           {discrepancies_html}
 
           <!-- 4. Key Health -->
