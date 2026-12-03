@@ -41104,13 +41104,6 @@
             {
                 "model_name": "iX1 eDrive20L M Sport Pro",
                 "category": "Exterior",
-                "topic": "Topic Count",
-                "type": "Cross-DB Discrepancy",
-                "reason": "Topic count mismatch in category 'Exterior': English has 10 topics, Thai has 9 topics"
-            },
-            {
-                "model_name": "iX1 eDrive20L M Sport Pro",
-                "category": "Exterior",
                 "topic": "ระบบไฟหน้าแบบ LED / Adaptive LED headlights",
                 "type": "Cross-DB Discrepancy",
                 "reason": "Topic name mismatch/ordering difference in category 'Exterior' at position 1: English is 'Adaptive LED headlights' (mapped: 'adaptive led headlights'), Thai is 'ระบบไฟหน้าแบบ LED' (mapped: 'ระบบไฟหน้าแบบ led')"
@@ -41160,16 +41153,23 @@
             {
                 "model_name": "iX1 eDrive20L M Sport Pro",
                 "category": "Exterior",
-                "topic": "ระบบเปิด-ปิดบานประตูท้ายอัตโนมัติด้วยระบบไฟฟ้า / M high-gloss Shadowline with Extended Contents",
+                "topic": "ภายนอกตกแต่งด้วยชุดแต่ง M สีดำเงาพร้อมชุดแต่งเพิ่มเติม (M high-gloss Shadowline with Extended Contents) / M high-gloss Shadowline with Extended Contents",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Exterior' at position 8: English is 'M high-gloss Shadowline with Extended Contents' (mapped: 'm high-gloss shadowline with extended contents'), Thai is 'ระบบเปิด-ปิดบานประตูท้ายอัตโนมัติด้วยระบบไฟฟ้า' (mapped: 'ระบบเปิด-ปิดบานประตูท้ายอัตโนมัติด้วยระบบไฟฟ้า')"
+                "reason": "Topic name mismatch/ordering difference in category 'Exterior' at position 8: English is 'M high-gloss Shadowline with Extended Contents' (mapped: 'm high-gloss shadowline with extended contents'), Thai is 'ภายนอกตกแต่งด้วยชุดแต่ง M สีดำเงาพร้อมชุดแต่งเพิ่มเติม (M high-gloss Shadowline with Extended Contents)' (mapped: 'ภายนอกตกแต่งด้วยชุดแต่ง m สีดำเงาพร้อมชุดแต่งเพิ่มเติม (m high-gloss shadowline with extended contents)')"
             },
             {
                 "model_name": "iX1 eDrive20L M Sport Pro",
                 "category": "Exterior",
-                "topic": "ระบบปลดล็อกประตูอัจฉริยะ (Comfort Access System) / Automatic operation of tailgate",
+                "topic": "ระบบเปิด-ปิดบานประตูท้ายอัตโนมัติด้วยระบบไฟฟ้า / Automatic operation of tailgate",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Exterior' at position 9: English is 'Automatic operation of tailgate' (mapped: 'automatic operation of tailgate'), Thai is 'ระบบปลดล็อกประตูอัจฉริยะ (Comfort Access System)' (mapped: 'ระบบปลดล็อกประตูอัจฉริยะ (comfort access system)')"
+                "reason": "Topic name mismatch/ordering difference in category 'Exterior' at position 9: English is 'Automatic operation of tailgate' (mapped: 'automatic operation of tailgate'), Thai is 'ระบบเปิด-ปิดบานประตูท้ายอัตโนมัติด้วยระบบไฟฟ้า' (mapped: 'ระบบเปิด-ปิดบานประตูท้ายอัตโนมัติด้วยระบบไฟฟ้า')"
+            },
+            {
+                "model_name": "iX1 eDrive20L M Sport Pro",
+                "category": "Exterior",
+                "topic": "ระบบปลดล็อกประตูอัจฉริยะ (Comfort Access System) / Comfort access system",
+                "type": "Cross-DB Discrepancy",
+                "reason": "Topic name mismatch/ordering difference in category 'Exterior' at position 10: English is 'Comfort access system' (mapped: 'comfort access system'), Thai is 'ระบบปลดล็อกประตูอัจฉริยะ (Comfort Access System)' (mapped: 'ระบบปลดล็อกประตูอัจฉริยะ (comfort access system)')"
             },
             {
                 "model_name": "iX1 eDrive20L M Sport Pro",
