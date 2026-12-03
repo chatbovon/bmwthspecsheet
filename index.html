@@ -1464,11 +1464,13 @@
             thWrapper.appendChild(thTitle);
 
             let btnCompare = document.createElement('button');
+            const modelId = `act:${currentSeriesIndex}:${index}`;
             btnCompare.className = 'th-compare-btn';
+            btnCompare.setAttribute('data-model-id', modelId);
             btnCompare.setAttribute('data-model-name', model.model_name);
             btnCompare.setAttribute('data-series-name', data.series);
             btnCompare.setAttribute('data-source', 'act');
-            const inTray = isModelInTray(model.model_name, data.series, 'act');
+            const inTray = isModelInTray(modelId);
             if (inTray) btnCompare.classList.add('active');
             btnCompare.innerText = inTray ? TRANSLATIONS[currentLang].compareBtnActive : TRANSLATIONS[currentLang].compareBtnAdd;
             btnCompare.onclick = function(e) {
@@ -1772,20 +1774,29 @@
         } catch(e) {}
     }
 
-    function isModelInTray(modelName, seriesName, source) {
+    function getModelLocalPack(model) {
+        if (!model || !model.specifications) return '';
+        for (const c of model.specifications) {
+            for (const d of (c.details || [])) {
+                const topLower = (d.topic || '').toLowerCase();
+                if (topLower.includes('local pack') || topLower.includes('local package') || topLower.includes('รหัสแพ็กเกจ')) {
+                    const v = (d.value || '').toString().trim();
+                    if (v && v !== '-') return v;
+                }
+            }
+        }
+        return '';
+    }
+
+    function isModelInTray(modelId) {
         const tray = getCompareTray();
-        return tray.some(item => 
-            item.source === source && 
-            item.modelName.trim().toLowerCase() === modelName.trim().toLowerCase()
-        );
+        return tray.some(item => item.id === modelId);
     }
 
     function toggleModelCompare(model, seriesName, seriesIndex, modelIndex, source, btn) {
         let tray = getCompareTray();
-        const existingIndex = tray.findIndex(item => 
-            item.source === source && 
-            item.modelName.trim().toLowerCase() === model.model_name.trim().toLowerCase()
-        );
+        const modelId = `${source}:${seriesIndex}:${modelIndex}`;
+        const existingIndex = tray.findIndex(item => item.id === modelId);
 
         if (existingIndex >= 0) {
             tray.splice(existingIndex, 1);
@@ -1804,12 +1815,13 @@
                 thumb = model.images[Object.keys(model.images)[0]];
             }
             tray.push({
-                id: `${source}:${seriesIndex}:${modelIndex}`,
+                id: modelId,
                 source: source,
                 seriesIndex: seriesIndex,
                 modelIndex: modelIndex,
                 seriesName: seriesName,
                 modelName: model.model_name,
+                localPack: getModelLocalPack(model),
                 image: thumb
             });
             saveCompareTray(tray);
@@ -1838,11 +1850,9 @@
 
     function updateCompareHeaderButtons() {
         document.querySelectorAll('.th-compare-btn').forEach(btn => {
-            const mName = btn.getAttribute('data-model-name');
-            const sName = btn.getAttribute('data-series-name');
-            const src = btn.getAttribute('data-source');
-            if (mName) {
-                const inTray = isModelInTray(mName, sName, src);
+            const mId = btn.getAttribute('data-model-id');
+            if (mId) {
+                const inTray = isModelInTray(mId);
                 btn.classList.toggle('active', inTray);
                 btn.innerText = inTray ? TRANSLATIONS[currentLang].compareBtnActive : TRANSLATIONS[currentLang].compareBtnAdd;
             }
@@ -1874,7 +1884,7 @@
             const icon = item.source === 'act' ? '<span style="color:var(--accent-color);font-size:1.1em;">●</span>' : '<span style="color:var(--text-secondary);font-size:1.1em;">○</span>';
             chip.innerHTML = `
                 <span style="opacity:0.9; display:inline-flex; align-items:center;">${icon}</span>
-                <span>${item.modelName}</span>
+                <span>${item.modelName}${item.localPack ? ' ' + item.localPack : ''}</span>
                 <span class="tray-chip-remove" title="ลบ" onclick="removeModelFromTray(${idx})">&times;</span>
             `;
             itemsContainer.appendChild(chip);
