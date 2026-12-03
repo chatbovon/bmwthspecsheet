@@ -105,6 +105,30 @@
           "verified_date": "2026-12-03"
         }
       ]
+    },
+    "X5 xDrive30d M Sport": {
+      "th": [
+        {
+          "category": "ระบบความบันเทิงและการสื่อสาร",
+          "topic": "ระบบชาร์จโทรศัพท์แบบไร้สาย",
+          "original_topic": "",
+          "value": "■",
+          "is_real_vehicle_verified": true,
+          "note": "รถจริงมี",
+          "verified_date": "2026-12-03"
+        }
+      ],
+      "en": [
+        {
+          "category": "Entertainment and communication",
+          "topic": "Wireless charging tray",
+          "original_topic": "",
+          "value": "■",
+          "is_real_vehicle_verified": true,
+          "note": "รถจริงมี",
+          "verified_date": "2026-12-03"
+        }
+      ]
     }
   }
 }
