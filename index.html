@@ -1945,6 +1945,28 @@
             if (modelNames) {
                 displayName += ` (${modelNames})`;
             }
+
+            // ดึงรหัส Local Pack จากหมวดข้อมูลเอกสารอ้างอิง (เพื่อแยกล็อตการผลิต)
+            let localPacks = [];
+            if (item.models && item.models.length > 0) {
+                for (let m of item.models) {
+                    if (!m.specifications) continue;
+                    for (let c of m.specifications) {
+                        for (let d of (c.details || [])) {
+                            let topLower = (d.topic || '').toLowerCase();
+                            if (topLower.includes('local pack') || topLower.includes('local package') || topLower.includes('รหัสแพ็กเกจ')) {
+                                let v = (d.value || '').toString().trim();
+                                if (v && v !== '-' && !localPacks.includes(v)) {
+                                    localPacks.push(v);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (localPacks.length > 0) {
+                displayName += ` | ${localPacks.join(', ')}`;
+            }
             
             opt.innerText = displayName;
             seriesSelect.appendChild(opt);
