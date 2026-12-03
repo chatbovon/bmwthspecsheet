@@ -2810,6 +2810,23 @@
                 if (numsA[i] !== numsB[i]) return false;
             }
         }
+
+        // Strict Feature-Modifier Guard: never treat distinct BMW engineering tiers/variants as equivalent
+        // (e.g., "Steptronic Sport" vs "Steptronic", "Driving Assistant Plus" vs "Driving Assistant", "Adaptive LED" vs "LED")
+        const EN_MODIFIERS = [
+            'sport', 'pro', 'professional', 'plus', 'adaptive', 'active', 'laser', 'matrix',
+            'compound', 'ceramic', 'carbon', 'extended', 'performance', 'panorama', 'sky lounge',
+            'memory', 'heating', 'heated', 'ventilated', 'ventilation', 'massage', 'surround',
+            'xdrive', 'sdrive', 'manual'
+        ];
+        for (const mod of EN_MODIFIERS) {
+            const re = new RegExp(`\\b${mod.replace(/\s+/g, '\\s+')}\\b`, 'i');
+            if (re.test(normA) !== re.test(normB)) return false;
+        }
+        const TH_MODIFIERS = ['อัจฉริยะ', 'ระบายอากาศ', 'อุ่นเบาะ', 'นวด'];
+        for (const mod of TH_MODIFIERS) {
+            if (normA.includes(mod) !== normB.includes(mod)) return false;
+        }
         
         // For long strings (>= 20 chars), check similarity >= 90% (rounded)
         if (normA.length >= 20 && normB.length >= 20) {
