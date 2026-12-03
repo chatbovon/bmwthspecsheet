@@ -1,16 +1,16 @@
 {
     "series": "BMW iX1",
-    "pdf_source": "iX1_L-20261112-01_PRO_TH.pdf.asset.1795581952721.pdf",
+    "pdf_source": "iX1_L-20260605-01_TH.pdf.asset.1785989516845.pdf",
     "models": [
         {
-            "model_name": "iX1 eDrive20L M Sport Pro",
+            "model_name": "iX1 eDrive20L M Sport",
             "specifications": [
                 {
                     "category": "เครื่องยนต์และสมรรถนะ",
                     "details": [
                         {
                             "topic": "มอเตอร์ไฟฟ้า",
-                            "value": "เทคโนโลยี BMW eDrive"
+                            "value": "เทคโนโลยีBMW eDrive"
                         },
                         {
                             "topic": "กำลังมอเตอร์ไฟฟ้าสูงสุด (กิโลวัตต์/แรงม้า)",
@@ -21,11 +21,11 @@
                             "value": "250"
                         },
                         {
-                            "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร)",
+                            "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน NEDC (กิโลเมตร)",
                             "value": "469"
                         },
                         {
-                            "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)",
+                            "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน WLTP (กิโลเมตร)",
                             "value": "458 - 539"
                         },
                         {
@@ -152,7 +152,7 @@
                             "value": "■"
                         },
                         {
-                            "topic": "ระบบช่วยนำรถเข้าที่จอดอัตโนมัติรุ่น Plus (Parking Assistant Plus)",
+                            "topic": "ระบบช่วยนํารถเข้าที่จอดอัตโนมัติรุ่น Plus (Parking Assistant Plus)",
                             "value": "■"
                         },
                         {
@@ -181,15 +181,11 @@
                             "value": "■"
                         },
                         {
-                            "topic": "ภายนอกตกแต่งด้วยชุดแต่ง M สีดำเงา",
+                            "topic": "ภายนอกตกแต่งด้วยชุดแต่ง Satin Aluminium",
                             "value": "■"
                         },
                         {
-                            "topic": "ราวหลังคาดีไซน์ M สีดำเงา",
-                            "value": "■"
-                        },
-                        {
-                            "topic": "โคมไฟหน้าตกแต่งดีไซน์ M สีดำ (M Lights Shadowline)",
+                            "topic": "ราวหลังคาแบบ Aluminium Satinated",
                             "value": "■"
                         },
                         {
@@ -226,15 +222,11 @@
                             "value": "■"
                         },
                         {
-                            "topic": "ภายในตกแต่งด้วยผลึกแก้ว 'CraftedClarity'",
-                            "value": "■"
-                        },
-                        {
                             "topic": "คอนโซลด้านบนแบบ Luxury",
                             "value": "■"
                         },
                         {
-                            "topic": "ชุดไฟส่องสว่างภายในและภายนอกห้องโดยสาร (Ambient Light)",
+                            "topic": "ชุดไฟล่องสว่างภายในและภายนอกห้องโดยสาร (Ambient Light)",
                             "value": "■"
                         },
                         {
@@ -360,7 +352,7 @@
                             "value": "■"
                         },
                         {
-                            "topic": "ระบบควบคุมความเร็วอัตโนมัติ พร้อมฟังก์ชัน Stop&Go (Active cruise control with Stop&Go function)",
+                            "topic": "ระบบควบคุมความเร็วอัตโนมัติ พร้อมฟังก์ชัน Stop&Go(Active cruise control with Stop&Go function)",
                             "value": "■"
                         }
                     ]
@@ -369,7 +361,7 @@
                     "category": "ชุดตกแต่งพิเศษ",
                     "details": [
                         {
-                            "topic": "ชุดตกแต่ง M Sport Pro",
+                            "topic": "ชุดตกแต่งพิเศษ M Sport",
                             "value": "■"
                         }
                     ]
@@ -396,19 +388,19 @@
                     "details": [
                         {
                             "topic": "วันที่พิมพ์เอกสาร",
-                            "value": "24 พฤศจิกายน 2569"
+                            "value": "3 กรกฎาคม 2568"
                         },
                         {
                             "topic": "รหัสแพ็กเกจ (Local Pack)",
-                            "value": "(ZLH)"
+                            "value": "(ZLD)"
                         }
                     ]
                 }
             ],
             "images": {},
-            "image_status": "new_model_scrape"
+            "image_status": "reused_same_gen"
         }
     ],
-    "source_file": "iX1_L-20261112-01_PRO_TH.pdf.asset.1795581952721.pdf",
-    "pdf_url": "https://www.bmw.co.th/content/dam/bmw/marketTH/bmw_co_th/Topics/Specs/2025/iX1_L-20261112-01_PRO_TH.pdf.asset.1795581952721.pdf"
+    "source_file": "iX1_L-20260605-01_TH.pdf.asset.1785989516845.pdf",
+    "pdf_url": "https://www.bmw.co.th/content/dam/bmw/marketTH/bmw_co_th/Topics/Specs/2025/iX1_L-20260605-01_TH.pdf.asset.1785989516845.pdf"
 }
