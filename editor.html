@@ -2334,7 +2334,7 @@
                         <span>📁</span>
                         <span>${catObj.category}</span>
                     </div>
-                    <button class="btn-add-topic" onclick="openAddModal('${encodeURIComponent(catObj.category)}', '${lang}')">
+                    <button class="btn-add-topic" onclick="openAddModal('${safeEncode(catObj.category)}', '${lang}')">
                         <span>➕</span>
                         <span>${isTh ? 'เพิ่มอุปกรณ์ในหมวดนี้' : 'Add Item'}</span>
                     </button>
@@ -2365,7 +2365,7 @@
                         </td>
                         <td class="td-value">${row.value}</td>
                         <td class="td-action">
-                            <button class="btn-edit-row" onclick="openEditModal('${encodeURIComponent(catObj.category)}', '${encodeURIComponent(row.topic)}', '${encodeURIComponent(row.value)}', '${lang}', ${Boolean(enhMatch)}, ${Boolean(ovrMatch)})">
+                            <button class="btn-edit-row" onclick="openEditModal('${safeEncode(catObj.category)}', '${safeEncode(row.topic)}', '${safeEncode(row.value)}', '${lang}', ${Boolean(enhMatch)}, ${Boolean(ovrMatch)})">
                                 แก้ไข
                             </button>
                         </td>
@@ -2386,7 +2386,7 @@
                                 </td>
                                 <td class="td-value">${enh.value}</td>
                                 <td class="td-action">
-                                    <button class="btn-edit-row" onclick="openEditModal('${encodeURIComponent(catObj.category)}', '${encodeURIComponent(enh.topic)}', '${encodeURIComponent(enh.value)}', '${lang}', true, false)">
+                                    <button class="btn-edit-row" onclick="openEditModal('${safeEncode(catObj.category)}', '${safeEncode(enh.topic)}', '${safeEncode(enh.value)}', '${lang}', true, false)">
                                         แก้ไข
                                     </button>
                                 </td>
@@ -2405,6 +2405,15 @@
         // ==========================================
         // 6. Modal Edit & Save Logic
         // ==========================================
+        function safeEncode(str) {
+            return encodeURIComponent(String(str ?? '')).replace(/'/g, '%27');
+        }
+
+        function setQuickValue(val) {
+            const input = document.getElementById('editValue');
+            if (input) input.value = val;
+        }
+
         function setScope(scope) {
             currentScope = scope;
             const cardEnh = document.getElementById('scopeCardEnhancement');
@@ -2421,11 +2430,11 @@
         function openAddModal(encodedCat, lang) {
             const cat = decodeURIComponent(encodedCat);
             currentEditingItem = { isNew: true, category: cat, lang: lang };
-            document.getElementById('editModalTitle').innerText = '➕ เพิ่มอุปกรณ์ / แก้ไขสเปกใหม่';
+            document.getElementById('modalTitle').innerText = '➕ เพิ่มอุปกรณ์ / แก้ไขสเปกใหม่';
             setScope('enhancement');
 
-            document.getElementById('editCatTH').value = cat;
-            document.getElementById('editCatEN').value = cat;
+            document.getElementById('editCategoryTH').value = cat;
+            document.getElementById('editCategoryEN').value = cat;
             document.getElementById('editTopicTH').value = '';
             document.getElementById('editTopicEN').value = '';
             document.getElementById('editValue').value = '■';
@@ -2444,15 +2453,15 @@
             const val = decodeURIComponent(encodedVal);
 
             currentEditingItem = { isNew: false, category: cat, topic: topic, value: val, lang: lang, originalPdfTopic: topic };
-            document.getElementById('editModalTitle').innerText = '✏️ แก้ไขข้อมูล / เสริมอุปกรณ์';
+            document.getElementById('modalTitle').innerText = '✏️ แก้ไขข้อมูล / เสริมอุปกรณ์';
             setScope(isOverride ? 'override' : 'enhancement');
 
             if (lang === 'th') {
-                document.getElementById('editCatTH').value = cat;
+                document.getElementById('editCategoryTH').value = cat;
                 document.getElementById('editTopicTH').value = topic;
                 autoMatchCounterpart(cat, topic, 'th');
             } else {
-                document.getElementById('editCatEN').value = cat;
+                document.getElementById('editCategoryEN').value = cat;
                 document.getElementById('editTopicEN').value = topic;
                 autoMatchCounterpart(cat, topic, 'en');
             }
@@ -2481,9 +2490,9 @@
             const idx = fromSpecs.findIndex(c => cleanThai(c.category) === cleanThai(cat));
             if (idx >= 0 && idx < toSpecs.length) {
                 if (fromLang === 'th') {
-                    document.getElementById('editCatEN').value = toSpecs[idx].category;
+                    document.getElementById('editCategoryEN').value = toSpecs[idx].category;
                 } else {
-                    document.getElementById('editCatTH').value = toSpecs[idx].category;
+                    document.getElementById('editCategoryTH').value = toSpecs[idx].category;
                 }
             }
         }
@@ -2514,8 +2523,8 @@
         // 7. Save & Delete Actions (Hybrid)
         // ==========================================
         async function submitModalSave() {
-            const catTH = document.getElementById('editCatTH').value.trim();
-            const catEN = document.getElementById('editCatEN').value.trim();
+            const catTH = document.getElementById('editCategoryTH').value.trim();
+            const catEN = document.getElementById('editCategoryEN').value.trim();
             const topicTH = document.getElementById('editTopicTH').value.trim();
             const topicEN = document.getElementById('editTopicEN').value.trim();
             const value = document.getElementById('editValue').value.trim();
