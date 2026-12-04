@@ -5673,14 +5673,14 @@
             {
                 "model_name": "iX xDrive45 M Sport",
                 "images": {
-                    "Arctic Race Blue metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/BMW_iX_xDrive45_M_Sport_Arctic_Race_Blue_metallic.png",
-                    "Space Silver metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/BMW_iX_xDrive45_M_Sport_Space_Silver_metallic.png",
-                    "Aventurine Red metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/BMW_iX_xDrive45_M_Sport_Aventurine_Red_metallic.png",
-                    "Black Sapphire metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/BMW_iX_xDrive45_M_Sport_Black_Sapphire_metallic.png",
-                    "Dune Grey metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/BMW_iX_xDrive45_M_Sport_Dune_Grey_metallic.png",
-                    "M Carbon Black metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/BMW_iX_xDrive45_M_Sport_M_Carbon_Black_metallic.png",
-                    "Mineral White metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/BMW_iX_xDrive45_M_Sport_Mineral_White_metallic.png",
-                    "Alpine White solid": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/BMW_iX_xDrive45_M_Sport_Alpine_White_solid.png"
+                    "Arctic Race Blue metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/bmw_ix_xdrive45_m_sport_arctic_race_blue_metallic.webp",
+                    "Space Silver metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/bmw_ix_xdrive45_m_sport_space_silver_metallic.webp",
+                    "Aventurine Red metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/bmw_ix_xdrive45_m_sport_aventurine_red_metallic.webp",
+                    "Black Sapphire metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/bmw_ix_xdrive45_m_sport_black_sapphire_metallic.webp",
+                    "Dune Grey metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/bmw_ix_xdrive45_m_sport_dune_grey_metallic.webp",
+                    "M Carbon Black metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/bmw_ix_xdrive45_m_sport_m_carbon_black_metallic.webp",
+                    "Mineral White metallic": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/bmw_ix_xdrive45_m_sport_mineral_white_metallic.webp",
+                    "Alpine White solid": "images/iX_20251030_01_TH_REV_Color.asset.1763711932423/bmw_ix_xdrive45_m_sport_alpine_white_solid.webp"
                 },
                 "specifications": [
                     {
@@ -6134,7 +6134,8 @@
                         ]
                     }
                 ],
-                "is_custom_archived": false
+                "is_custom_archived": false,
+                "image_status": "scraped"
             }
         ],
         "source_file": "iX-20251030-01_TH_REV-Color.pdf.asset.1763711932423.pdf",
@@ -15087,11 +15088,11 @@
             {
                 "model_name": "i5 eDrive40 M Sport",
                 "images": {
-                    "Black Sapphire Metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_black_sapphire_metallic.png",
-                    "Mineral White Metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_mineral_white_metallic.png",
-                    "Brooklyn Grey Metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_m_brooklyn_grey_metallic.png",
-                    "Phytonic Blue Metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_phytonic_blue_metallic.png",
-                    "Cape York Green Metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_cape_york_green_metallic.png"
+                    "Phytonic Blue metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_phytonic_blue_metallic.webp",
+                    "M Brooklyn Grey metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_m_brooklyn_grey_metallic.webp",
+                    "Cape York Green metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_cape_york_green_metallic.webp",
+                    "Black Sapphire metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_black_sapphire_metallic.webp",
+                    "Mineral White metallic": "images/i5_20260714_01_TH.asset.1784613825396/bmw_i5_edrive40_m_sport_mineral_white_metallic.webp"
                 },
                 "specifications": [
                     {
@@ -15550,7 +15551,8 @@
                         ]
                     }
                 ],
-                "is_custom_archived": false
+                "is_custom_archived": false,
+                "image_status": "scraped"
             }
         ],
         "source_file": "i5-20260714-01_TH.pdf.asset.1784613825396.pdf",
@@ -17404,12 +17406,13 @@
                     }
                 ],
                 "images": {
-                    "Black Sapphire metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_inspiring_black_sapphire_metallic.png",
-                    "Cape York Green metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_inspiring_cape_york_green_metallic.png",
-                    "Oxide Grey metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_inspiring_oxide_grey_metallic.png",
-                    "Mineral White metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_inspiring_mineral_white_metallic.png"
+                    "Black Sapphire metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_inspiring_black_sapphire_metallic.webp",
+                    "Cape York Green metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_inspiring_cape_york_green_metallic.webp",
+                    "Oxide Grey metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_inspiring_oxide_grey_metallic.webp",
+                    "Mineral White metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_inspiring_mineral_white_metallic.webp"
                 },
-                "is_custom_archived": false
+                "is_custom_archived": false,
+                "image_status": "scraped"
             },
             {
                 "model_name": "520d M Sport",
@@ -17904,13 +17907,14 @@
                     }
                 ],
                 "images": {
-                    "Mineral White metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_mineral_white_metallic.png",
-                    "Cape York Green metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_cape_york_green_metallic.png",
-                    "M Brooklyn Grey metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_m_brooklyn_grey_metallic.png",
-                    "Black Sapphire metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_black_sapphire_metallic.png",
-                    "Phytonic Blue metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_phytonic_blue_metallic.png"
+                    "Mineral White metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_mineral_white_metallic.webp",
+                    "Cape York Green metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_cape_york_green_metallic.webp",
+                    "M Brooklyn Grey metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_m_brooklyn_grey_metallic.webp",
+                    "Black Sapphire metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_black_sapphire_metallic.webp",
+                    "Phytonic Blue metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_520d_m_sport_phytonic_blue_metallic.webp"
                 },
-                "is_custom_archived": false
+                "is_custom_archived": false,
+                "image_status": "scraped"
             },
             {
                 "model_name": "530e M Sport",
@@ -18405,13 +18409,14 @@
                     }
                 ],
                 "images": {
-                    "M Brooklyn Grey metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_m_brooklyn_grey_metallic.png",
-                    "Cape York Green metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_cape_york_green_metallic.png",
-                    "Black Sapphire metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_black_sapphire_metallic.png",
-                    "Mineral White metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_mineral_white_metallic.png",
-                    "Phytonic Blue metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_phytonic_blue_metallic.png"
+                    "M Brooklyn Grey metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_m_brooklyn_grey_metallic.webp",
+                    "Cape York Green metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_cape_york_green_metallic.webp",
+                    "Black Sapphire metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_black_sapphire_metallic.webp",
+                    "Mineral White metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_mineral_white_metallic.webp",
+                    "Phytonic Blue metallic": "images/5_20260417_01_TH.asset.1779074950693/bmw_530e_m_sport_phytonic_blue_metallic.webp"
                 },
-                "is_custom_archived": false
+                "is_custom_archived": false,
+                "image_status": "scraped"
             }
         ],
         "low_confidence_flags": [
