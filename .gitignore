@@ -54,3 +54,4 @@ worktrees/
 mineru_raw_*.md
 multimodal_cleaned_*.md
 pre_stage_1_harmonized_*.md
+stage5_spell_audit_*.json

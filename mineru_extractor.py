@@ -79,19 +79,22 @@ def get_gemini_client():
 
 
 def generate_with_fallback(client, contents, config=None, is_json=False):
-    models_to_try = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash"]
+    models_to_try = ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash"]
     for m_name in models_to_try:
         for attempt in range(4):
             try:
+                t_call = time.time()
                 if config:
-                    return client.models.generate_content(model=m_name, contents=contents, config=config)
+                    resp = client.models.generate_content(model=m_name, contents=contents, config=config)
                 elif is_json:
-                    return client.models.generate_content(
+                    resp = client.models.generate_content(
                         model=m_name, contents=contents,
                         config=types.GenerateContentConfig(response_mime_type="application/json")
                     )
                 else:
-                    return client.models.generate_content(model=m_name, contents=contents)
+                    resp = client.models.generate_content(model=m_name, contents=contents)
+                print(f"   -> [MODEL] {m_name} succeeded in {time.time() - t_call:.2f}s (attempt {attempt+1})")
+                return resp
             except Exception as e:
                 wait_s = (attempt + 1) * 3
                 print(f"   -> Warning: {m_name} attempt {attempt+1} encountered: {e}. Retrying in {wait_s}s...")
@@ -914,10 +917,11 @@ def section_1_multimodal_proofreader(raw_md: str, pdf_path: str, lang_code: str 
         contents = [*uploaded_files, full_prompt]
         
         corrections = None
-        models_to_try = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash"]
+        models_to_try = ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash"]
         for m_name in models_to_try:
             for attempt in range(4):
                 try:
+                    t_call = time.time()
                     response = client.models.generate_content(
                         model=m_name,
                         contents=contents,
@@ -927,6 +931,7 @@ def section_1_multimodal_proofreader(raw_md: str, pdf_path: str, lang_code: str 
                     if isinstance(corrections, list) and len(corrections) > 0:
                         corrections = corrections[0]
                     if isinstance(corrections, dict):
+                        print(f"   -> [MODEL] Section 1 {m_name} succeeded in {time.time() - t_call:.2f}s (attempt {attempt+1})")
                         break
                 except Exception as e:
                     wait_s = (attempt + 1) * 3
@@ -1703,9 +1708,184 @@ def section_4_json_assembler(specs_json: dict, paint_json: dict, source_pdf_path
     
     # Apply recovery and healing rules (Single-variant recovery, Safety/Tech recovery, Footnotes, Dynamic series naming)
     apply_recovery_and_healing_rules(final_output, source_pdf_path, lang_code=lang_code)
-    
+
+    # Pure Python deterministic Unicode & newline normalization (sara-am decomposition & embedded newlines)
+    def _clean_text_unicode(val: str) -> str:
+        if not isinstance(val, str):
+            return val
+        s = re.sub(r'([\u0e48-\u0e4b]?)\u0e4d([\u0e48-\u0e4b]?)\u0e32', lambda m: f"{m.group(1)}{m.group(2)}\u0e33", val)
+        s = re.sub(r'\s*[\r\n]+\s*', ' ', s)
+        return s.strip()
+
+    for model in final_output.get("models", []):
+        for spec in model.get("specifications", []):
+            if isinstance(spec.get("category"), str):
+                spec["category"] = _clean_text_unicode(spec["category"])
+            for d in spec.get("details", []):
+                if isinstance(d.get("topic"), str):
+                    d["topic"] = _clean_text_unicode(d["topic"])
+                if isinstance(d.get("value"), str):
+                    d["value"] = _clean_text_unicode(d["value"])
+
     print(f"[SECTION 4 SUCCESS] Assembled {len(final_output['models'])} models in {time.time() - t0:.2f}s")
     return final_output
+
+
+STAGE5_SKIP_CATEGORIES = {
+    "Paintwork / สีตัวถังและวัสดุภายใน",
+    "Paintwork & Upholstery",
+    "ข้อมูลเอกสารอ้างอิง",
+    "Document References",
+}
+
+PROMPT_STAGE5_TH_SPELL_AUDIT = """You are a strict Thai/English technical proofreader auditing BMW Thailand vehicle specification strings extracted into JSON.
+
+Inspect the provided JSON array of unique strings and return ONLY strings that contain genuine defects.
+Return a JSON array of objects with exact schema:
+[
+  {
+    "original": "<exact input string>",
+    "suggested": "<corrected string>",
+    "reason": "<brief explanation in Thai>"
+  }
+]
+
+STRICT RULES:
+1. Fix clear OCR misreads, wrong Thai consonants/vowels/tone marks, garbled words, duplicated words, broken LaTeX remnants (e.g., $^{1}$ -> ¹, $ ext{CO}_2$ -> CO₂), or missing/extra spaces (e.g., คาร์ชีท -> คาร์ซีท, คาลิเบอร์ -> คาลิเปอร์, ตัวยืด -> ตัวยึด, ล่องสว่าง -> ส่องสว่าง, Steptronicพร้อม -> Steptronic พร้อม, Stop&Go(Active -> Stop&Go (Active).
+2. Fix decomposed Thai sara-am (นิคหิต + สระอา) if any remain.
+3. DO NOT touch or flag:
+   - Unicode superscripts/subscripts: KEEP CO₂, cm³, ¹, ², ³ exactly as-is!
+   - Multiplication symbol x vs ×: KEEP as-is!
+   - Numbers, units, BMW model/product names, or valid Thai technical phrases.
+   - Strings that are already correct (DO NOT include them in output).
+4. "original" MUST match the input string character-for-character. Output a valid JSON array only (or [] if none).
+"""
+
+
+def section_5_ai_spell_auditor(final_json: dict, source_pdf_path: str, lang_code: str = "th") -> dict:
+    """
+    Stage 5: Post-Assembly AI Spell-Auditor (TH only, non-blocking).
+    Audits ONLY unique Thai strings from the newly extracted brochure JSON using gemini-4-hydrogen
+    (with fallback to gemini-3.8-flash -> gemini-3.7-flash), strictly protecting Paintwork,
+    Document References, model_name, numbers, and TH/EN structural alignment.
+    Saves an intermediate artifact (stage5_spell_audit_<pdf>.json) for full auditability.
+    """
+    if lang_code != "th":
+        return final_json
+
+    print(f"\n[SECTION 5] Starting AI Thai Spell-Auditor (gemini-4-hydrogen)...")
+    t0 = time.time()
+    thai_re = re.compile(r"[\u0E00-\u0E7F]")
+
+    unique_set = set()
+    for model in final_json.get("models", []):
+        for spec in model.get("specifications", []):
+            cat = spec.get("category", "")
+            if cat in STAGE5_SKIP_CATEGORIES:
+                continue
+            if isinstance(cat, str) and thai_re.search(cat):
+                unique_set.add(cat)
+            for d in spec.get("details", []):
+                topic = (d.get("topic") or "").strip()
+                val = str(d.get("value") or "").strip()
+                if topic and thai_re.search(topic):
+                    unique_set.add(topic)
+                if val and val not in ("-", "■", "") and thai_re.search(val):
+                    unique_set.add(val)
+
+    unique_strings = sorted(unique_set)
+    if not unique_strings:
+        print("[SECTION 5] No Thai strings found to audit. Skipping.")
+        return final_json
+
+    models_to_try = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash"]
+    payload = json.dumps(unique_strings, ensure_ascii=False, indent=2)
+    full_prompt = f"{PROMPT_STAGE5_TH_SPELL_AUDIT}\n\nStrings to audit ({len(unique_strings)}):\n{payload}"
+
+    client = get_gemini_client()
+    raw_findings = None
+    used_model = None
+
+    try:
+        for m_name in models_to_try:
+            for attempt in range(1, 4):
+                try:
+                    t_call = time.time()
+                    resp = client.models.generate_content(
+                        model=m_name,
+                        contents=full_prompt,
+                        config=types.GenerateContentConfig(response_mime_type="application/json"),
+                    )
+                    parsed = robust_json_loads(resp.text)
+                    if isinstance(parsed, list):
+                        raw_findings = parsed
+                        used_model = m_name
+                        print(f"   -> [MODEL] Section 5 {m_name} succeeded in {time.time() - t_call:.2f}s (attempt {attempt})")
+                        break
+                except Exception as e:
+                    wait_s = attempt * 3
+                    print(f"   -> [SECTION 5 WARN] {m_name} attempt {attempt} failed: {e}. Retrying in {wait_s}s...")
+                    time.sleep(wait_s)
+            if raw_findings is not None:
+                break
+
+        if raw_findings is None:
+            print("[SECTION 5 WARN] All Stage 5 models failed. Continuing safely with Stage 4 output (non-blocking).")
+            return final_json
+
+        fix_map = {}
+        audit_log = []
+        for item in raw_findings:
+            if not isinstance(item, dict):
+                continue
+            orig = item.get("original", "")
+            sugg = item.get("suggested", "")
+            if orig in unique_set and isinstance(sugg, str) and sugg.strip() and sugg != orig:
+                fix_map[orig] = sugg
+                audit_log.append({
+                    "original": orig,
+                    "suggested": sugg,
+                    "reason": item.get("reason", ""),
+                })
+
+        applied_count = 0
+        if fix_map:
+            for model in final_json.get("models", []):
+                for spec in model.get("specifications", []):
+                    cat = spec.get("category", "")
+                    if cat in STAGE5_SKIP_CATEGORIES:
+                        continue
+                    if cat in fix_map:
+                        spec["category"] = fix_map[cat]
+                        applied_count += 1
+                    for d in spec.get("details", []):
+                        topic = d.get("topic")
+                        if isinstance(topic, str) and topic.strip() in fix_map:
+                            d["topic"] = fix_map[topic.strip()]
+                            applied_count += 1
+                        val = d.get("value")
+                        if isinstance(val, str) and val.strip() in fix_map:
+                            d["value"] = fix_map[val.strip()]
+                            applied_count += 1
+
+        artifact_path = f"stage5_spell_audit_{os.path.basename(source_pdf_path)}.json"
+        with open(artifact_path, "w", encoding="utf-8") as af:
+            json.dump({
+                "pdf_source": os.path.basename(source_pdf_path),
+                "model_used": used_model,
+                "audited_unique_strings": len(unique_strings),
+                "fixes_proposed": len(audit_log),
+                "replacements_applied": applied_count,
+                "elapsed_seconds": round(time.time() - t0, 2),
+                "fixes": audit_log,
+            }, af, ensure_ascii=False, indent=2)
+
+        print(f"[SECTION 5 SUCCESS] Audited {len(unique_strings)} unique TH strings in {time.time() - t0:.2f}s (Fixed {len(audit_log)} unique / {applied_count} total)")
+        print(f"   -> Intermediate Artifact Saved: {artifact_path}")
+    except Exception as e:
+        print(f"[SECTION 5 WARN] Unexpected error during Stage 5 spell audit: {e}. Continuing safely (non-blocking).")
+
+    return final_json
 
 
 def detect_brochure_page_ranges(pdf_path: str) -> list[tuple[int, int]]:
@@ -1801,6 +1981,9 @@ def _run_single_brochure_pipeline(pdf_path: str, lang: str = "th", original_pdf_
     # Stage 4: Assembler & Rule Injections (reads footers from sub-brochure pdf_path)
     final_json = section_4_json_assembler(partial_specs, partial_paint, pdf_path, lang_code=lang)
     final_json["pdf_source"] = os.path.basename(orig_path)
+
+    # Stage 5: AI Thai Spell-Auditor (gemini-4-hydrogen, non-blocking, TH only)
+    final_json = section_5_ai_spell_auditor(final_json, pdf_path, lang_code=lang)
 
     # Apply Manual Overrides if configured (matched against original PDF basename)
     try:
