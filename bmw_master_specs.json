@@ -371,16 +371,16 @@
             {
                 "model_name": "320Li M Sport",
                 "category": "FUEL CONSUMPTION AND CO₂",
-                "topic": "อัตราสิ้นเปลืองน้ำมันเชื้อเพลิงเฉลี่ย - อ้างอิงผล ECO Sticker (กิโลเมตร/ลิตร) / Combined fuel consumption\nfrom ECO Sticker result (km/l)",
+                "topic": "อัตราสิ้นเปลืองน้ำมันเชื้อเพลิงเฉลี่ย - อ้างอิงผล ECO Sticker (กิโลเมตร/ลิตร) / Combined fuel consumption from ECO Sticker result (km/l)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'FUEL CONSUMPTION AND CO₂' at position 1: English is 'Combined fuel consumption\nfrom ECO Sticker result (km/l)' (mapped: 'combined fuel consumption\nfrom eco sticker result (km/l)'), Thai is 'อัตราสิ้นเปลืองน้ำมันเชื้อเพลิงเฉลี่ย - อ้างอิงผล ECO Sticker (กิโลเมตร/ลิตร)' (mapped: 'fuel consumption combined (km/l)')"
+                "reason": "Topic name mismatch/ordering difference in category 'FUEL CONSUMPTION AND CO₂' at position 1: English is 'Combined fuel consumption from ECO Sticker result (km/l)' (mapped: 'combined fuel consumption from eco sticker result (km/l)'), Thai is 'อัตราสิ้นเปลืองน้ำมันเชื้อเพลิงเฉลี่ย - อ้างอิงผล ECO Sticker (กิโลเมตร/ลิตร)' (mapped: 'fuel consumption combined (km/l)')"
             },
             {
                 "model_name": "320Li M Sport",
                 "category": "FUEL CONSUMPTION AND CO₂",
-                "topic": "ระดับการปล่อย CO2 เฉลี่ย (กรัม/กิโลเมตร) / Combined CO₂\n(g/km)",
+                "topic": "ระดับการปล่อย CO2 เฉลี่ย (กรัม/กิโลเมตร) / Combined CO₂ (g/km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'FUEL CONSUMPTION AND CO₂' at position 2: English is 'Combined CO₂\n(g/km)' (mapped: 'combined co₂\n(g/km)'), Thai is 'ระดับการปล่อย CO2 เฉลี่ย (กรัม/กิโลเมตร)' (mapped: 'co2 emission combined (g/km)')"
+                "reason": "Topic name mismatch/ordering difference in category 'FUEL CONSUMPTION AND CO₂' at position 2: English is 'Combined CO₂ (g/km)' (mapped: 'combined co₂ (g/km)'), Thai is 'ระดับการปล่อย CO2 เฉลี่ย (กรัม/กิโลเมตร)' (mapped: 'co2 emission combined (g/km)')"
             },
             {
                 "model_name": "320Li M Sport",
@@ -490,9 +490,9 @@
             {
                 "model_name": "320Li M Sport",
                 "category": "Interior",
-                "topic": "กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-\ndazzle function",
+                "topic": "กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-dazzle function",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti-\ndazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-\ndazzle function'), Thai is 'กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti-dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-dazzle function'), Thai is 'กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ')"
             },
             {
                 "model_name": "320Li M Sport",
@@ -672,9 +672,9 @@
             {
                 "model_name": "320Li M Sport",
                 "category": "Safety",
-                "topic": "ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก / Front Collision Warning with brake intervention consists of\nCollision",
+                "topic": "ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก / Front Collision Warning with brake intervention consists of Collision",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 14: English is 'Front Collision Warning with brake intervention consists of\nCollision' (mapped: 'front collision warning with brake intervention consists of\ncollision'), Thai is 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก' (mapped: 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก')"
+                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 14: English is 'Front Collision Warning with brake intervention consists of Collision' (mapped: 'front collision warning with brake intervention consists of collision'), Thai is 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก' (mapped: 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก')"
             },
             {
                 "model_name": "320Li M Sport",
@@ -2641,16 +2641,16 @@
             {
                 "model_name": "XM",
                 "category": "Engine and Performance",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน NEDC (กิโลเมตร) / Electrical range1, NEDC (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน NEDC (กิโลเมตร) / Electrical range¹, NEDC (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Engine and Performance' at position 7: English is 'Electrical range1, NEDC (km)' (mapped: 'electrical range1, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน nedc (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'Engine and Performance' at position 7: English is 'Electrical range¹, NEDC (km)' (mapped: 'electrical range¹, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน nedc (กิโลเมตร)')"
             },
             {
                 "model_name": "XM",
                 "category": "Engine and Performance",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน WLTP (กิโลเมตร) / Electric range1, WLTP (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน WLTP (กิโลเมตร) / Electric range¹, WLTP (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Engine and Performance' at position 8: English is 'Electric range1, WLTP (km)' (mapped: 'electric range1, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน wltp (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'Engine and Performance' at position 8: English is 'Electric range¹, WLTP (km)' (mapped: 'electric range¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน wltp (กิโลเมตร)')"
             },
             {
                 "model_name": "XM",
@@ -2970,9 +2970,9 @@
             {
                 "model_name": "XM",
                 "category": "Safety",
-                "topic": "ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง) / Head airbags for 1stand 2ndseat row",
+                "topic": "ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง) / Head airbags for 1st and 2nd seat row",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 3: English is 'Head airbags for 1stand 2ndseat row' (mapped: 'head airbags for 1stand 2ndseat row'), Thai is 'ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง)' (mapped: 'ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง)')"
+                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 3: English is 'Head airbags for 1st and 2nd seat row' (mapped: 'head airbags for 1st and 2nd seat row'), Thai is 'ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง)' (mapped: 'ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง)')"
             },
             {
                 "model_name": "XM",
@@ -6165,16 +6165,16 @@
             {
                 "model_name": "iX xDrive45 M Sport",
                 "category": "Engine and Performance",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน NEDC (กิโลเมตร) / Electric range1, NEDC (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน NEDC (กิโลเมตร) / Electric range¹, NEDC (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Engine and Performance' at position 4: English is 'Electric range1, NEDC (km)' (mapped: 'electric range1, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน nedc (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'Engine and Performance' at position 4: English is 'Electric range¹, NEDC (km)' (mapped: 'electric range¹, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน nedc (กิโลเมตร)')"
             },
             {
                 "model_name": "iX xDrive45 M Sport",
                 "category": "Engine and Performance",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน WLTP (กิโลเมตร) / Electric range1, WLTP (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน WLTP (กิโลเมตร) / Electric range¹, WLTP (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Engine and Performance' at position 5: English is 'Electric range1, WLTP (km)' (mapped: 'electric range1, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน wltp (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'Engine and Performance' at position 5: English is 'Electric range¹, WLTP (km)' (mapped: 'electric range¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1 , มาตรฐาน wltp (กิโลเมตร)')"
             },
             {
                 "model_name": "iX xDrive45 M Sport",
@@ -6248,6 +6248,13 @@
             },
             {
                 "model_name": "iX xDrive45 M Sport",
+                "category": "CHARGING TIME 0 - 100%",
+                "topic": "AC charging with 11kW (230V, 16A) x 3ph, 48A) x 1ph / AC charging with 11kW (230V, 16A) x 3ph, 48A x 1ph",
+                "type": "Cross-DB Discrepancy",
+                "reason": "Topic name mismatch/ordering difference in category 'CHARGING TIME 0 - 100%' at position 3: English is 'AC charging with 11kW (230V, 16A) x 3ph, 48A x 1ph' (mapped: 'ac charging with 11kw (230v, 16a) x 3ph, 48a x 1ph'), Thai is 'AC charging with 11kW (230V, 16A) x 3ph, 48A) x 1ph' (mapped: 'ac charging with 11kw (230v, 16a) x 3ph, 48a) x 1ph')"
+            },
+            {
+                "model_name": "iX xDrive45 M Sport",
                 "category": "DC CHARGING",
                 "topic": "รองรับการชาร์จแบบกระแสตรง (DC) สูงสุด (กิโลวัตต์) / Maximum charging power DC (kW)",
                 "type": "Cross-DB Discrepancy",
@@ -6284,9 +6291,9 @@
             {
                 "model_name": "iX xDrive45 M Sport",
                 "category": "Drivetrain and Technology",
-                "topic": "ระบบขับเคลื่อนสี่ล้อด้วยไฟฟ้า BMW xDrive Electric (BMW xDrive electric all-wheel drive) / BMW xDrive electric all-wheeldrive",
+                "topic": "ระบบขับเคลื่อนสี่ล้อด้วยไฟฟ้า BMW xDrive Electric (BMW xDrive electric all-wheel drive) / BMW xDrive electric all-wheel drive",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Drivetrain and Technology' at position 5: English is 'BMW xDrive electric all-wheeldrive' (mapped: 'bmw xdrive electric all-wheeldrive'), Thai is 'ระบบขับเคลื่อนสี่ล้อด้วยไฟฟ้า BMW xDrive Electric (BMW xDrive electric all-wheel drive)' (mapped: 'ระบบขับเคลื่อนสี่ล้อด้วยไฟฟ้า bmw xdrive electric (bmw xdrive electric all-wheel drive)')"
+                "reason": "Topic name mismatch/ordering difference in category 'Drivetrain and Technology' at position 5: English is 'BMW xDrive electric all-wheel drive' (mapped: 'bmw xdrive electric all-wheel drive'), Thai is 'ระบบขับเคลื่อนสี่ล้อด้วยไฟฟ้า BMW xDrive Electric (BMW xDrive electric all-wheel drive)' (mapped: 'ระบบขับเคลื่อนสี่ล้อด้วยไฟฟ้า bmw xdrive electric (bmw xdrive electric all-wheel drive)')"
             },
             {
                 "model_name": "iX xDrive45 M Sport",
@@ -6487,9 +6494,9 @@
             {
                 "model_name": "iX xDrive45 M Sport",
                 "category": "Safety",
-                "topic": "ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง) / Head airbags for 1stand 2ndseat row",
+                "topic": "ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง) / Head airbags for 1st and 2nd seat row",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 3: English is 'Head airbags for 1stand 2ndseat row' (mapped: 'head airbags for 1stand 2ndseat row'), Thai is 'ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง)' (mapped: 'ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง)')"
+                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 3: English is 'Head airbags for 1st and 2nd seat row' (mapped: 'head airbags for 1st and 2nd seat row'), Thai is 'ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง)' (mapped: 'ถุงลมนิรภัยศีรษะสำหรับผู้โดยสารตอนหน้าและหลัง (ยกเว้นผู้โดยสารตอนหลังกลาง)')"
             },
             {
                 "model_name": "iX xDrive45 M Sport",
@@ -9461,9 +9468,9 @@
             {
                 "model_name": "XM 50e",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹ , WLTP (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹, WLTP (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 8: English is 'Electric range¹ , WLTP (km)' (mapped: 'electric range¹ , wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 8: English is 'Electric range¹, WLTP (km)' (mapped: 'electric range¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
             },
             {
                 "model_name": "XM 50e",
@@ -9832,9 +9839,9 @@
             {
                 "model_name": "XM 50e",
                 "category": "Safety",
-                "topic": "ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก / Front Collision Warning with brake intervention consists of\nCollision",
+                "topic": "ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก / Front Collision Warning with brake intervention consists of Collision",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 13: English is 'Front Collision Warning with brake intervention consists of\nCollision' (mapped: 'front collision warning with brake intervention consists of\ncollision'), Thai is 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก' (mapped: 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก')"
+                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 13: English is 'Front Collision Warning with brake intervention consists of Collision' (mapped: 'front collision warning with brake intervention consists of collision'), Thai is 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก' (mapped: 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก')"
             },
             {
                 "model_name": "XM 50e",
@@ -10000,9 +10007,9 @@
             {
                 "model_name": "XM 50e (Shadow Line)",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹ , WLTP (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹, WLTP (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 8: English is 'Electric range¹ , WLTP (km)' (mapped: 'electric range¹ , wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 8: English is 'Electric range¹, WLTP (km)' (mapped: 'electric range¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
             },
             {
                 "model_name": "XM 50e (Shadow Line)",
@@ -10371,9 +10378,9 @@
             {
                 "model_name": "XM 50e (Shadow Line)",
                 "category": "Safety",
-                "topic": "ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก / Front Collision Warning with brake intervention consists of\nCollision",
+                "topic": "ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก / Front Collision Warning with brake intervention consists of Collision",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 13: English is 'Front Collision Warning with brake intervention consists of\nCollision' (mapped: 'front collision warning with brake intervention consists of\ncollision'), Thai is 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก' (mapped: 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก')"
+                "reason": "Topic name mismatch/ordering difference in category 'Safety' at position 13: English is 'Front Collision Warning with brake intervention consists of Collision' (mapped: 'front collision warning with brake intervention consists of collision'), Thai is 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก' (mapped: 'ระบบเตือนการชนด้านหน้าพร้อมระบบช่วยเบรก')"
             },
             {
                 "model_name": "XM 50e (Shadow Line)",
@@ -11968,9 +11975,9 @@
             {
                 "model_name": "M4 CS",
                 "category": "Interior",
-                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
+                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-dazzle function",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 3: English is 'Interior and exterior mirrors on driver's side with automatic anti- dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti- dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 3: English is 'Interior and exterior mirrors on driver's side with automatic anti-dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
             },
             {
                 "model_name": "M4 CS",
@@ -12831,9 +12838,9 @@
             {
                 "model_name": "M5",
                 "category": "Interior",
-                "topic": "เบาะนั่งตอนหน้าแบบ Multifunctional / M multifunctional seats for driver and front passanger",
+                "topic": "เบาะนั่งตอนหน้าแบบ Multifunctional / M multifunctional seats for driver and front passenger",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'M multifunctional seats for driver and front passanger' (mapped: 'm multifunctional seats for driver and front passanger'), Thai is 'เบาะนั่งตอนหน้าแบบ Multifunctional' (mapped: 'เบาะนั่งตอนหน้าแบบ multifunctional')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'M multifunctional seats for driver and front passenger' (mapped: 'm multifunctional seats for driver and front passenger'), Thai is 'เบาะนั่งตอนหน้าแบบ Multifunctional' (mapped: 'เบาะนั่งตอนหน้าแบบ multifunctional')"
             },
             {
                 "model_name": "M5",
@@ -14654,16 +14661,16 @@
             {
                 "model_name": "iX2 xDrive30 M Sport",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน NEDC (กิโลเมตร) / Electric range ¹, NEDC (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน NEDC (กิโลเมตร) / Electric range¹, NEDC (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 5: English is 'Electric range ¹, NEDC (km)' (mapped: 'electric range ¹, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน nedc (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 5: English is 'Electric range¹, NEDC (km)' (mapped: 'electric range¹, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน nedc (กิโลเมตร)')"
             },
             {
                 "model_name": "iX2 xDrive30 M Sport",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน WLTP (กิโลเมตร) / Electric range ¹, WLTP (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹, WLTP (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 6: English is 'Electric range ¹, WLTP (km)' (mapped: 'electric range ¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน wltp (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 6: English is 'Electric range¹, WLTP (km)' (mapped: 'electric range¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า1, มาตรฐาน wltp (กิโลเมตร)')"
             },
             {
                 "model_name": "iX2 xDrive30 M Sport",
@@ -21016,9 +21023,9 @@
             {
                 "model_name": "220 Gran Coupe M Sport Pro",
                 "category": "Interior",
-                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
+                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-dazzle function",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti- dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti- dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti-dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
             },
             {
                 "model_name": "220 Gran Coupe M Sport Pro",
@@ -25560,9 +25567,9 @@
             {
                 "model_name": "320d M Sport",
                 "category": "Interior",
-                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
+                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-dazzle function",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 4: English is 'Interior and exterior mirrors on driver's side with automatic anti- dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti- dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 4: English is 'Interior and exterior mirrors on driver's side with automatic anti-dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
             },
             {
                 "model_name": "320d M Sport",
@@ -26162,9 +26169,9 @@
             {
                 "model_name": "330e M Sport",
                 "category": "Interior",
-                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
+                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-dazzle function",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 4: English is 'Interior and exterior mirrors on driver's side with automatic anti- dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti- dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 4: English is 'Interior and exterior mirrors on driver's side with automatic anti-dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
             },
             {
                 "model_name": "330e M Sport",
@@ -26764,9 +26771,9 @@
             {
                 "model_name": "M340i xDrive",
                 "category": "Interior",
-                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
+                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-dazzle function",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 4: English is 'Interior and exterior mirrors on driver's side with automatic anti- dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti- dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 4: English is 'Interior and exterior mirrors on driver's side with automatic anti-dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
             },
             {
                 "model_name": "M340i xDrive",
@@ -27632,9 +27639,9 @@
             {
                 "model_name": "BMW M4 Competition M xDrive",
                 "category": "Interior",
-                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
+                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-dazzle function",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti- dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti- dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti-dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
             },
             {
                 "model_name": "BMW M4 Competition M xDrive",
@@ -29749,9 +29756,9 @@
             {
                 "model_name": "740d xDrive M Sport",
                 "category": "Interior",
-                "topic": "ภายในห้องโดยสารตกแต่งด้วย Carbon Fibre ถักด้วยวัสดุสีเงินแบบ M คอนโซลกลางสีดำเงา แบบ Piano Finish Black / Carbon Fibre M interior trim with silver stitching/Plano Finish Black",
+                "topic": "ภายในห้องโดยสารตกแต่งด้วย Carbon Fibre ถักด้วยวัสดุสีเงินแบบ M คอนโซลกลางสีดำเงา แบบ Piano Finish Black / Carbon Fibre M interior trim with silver stitching/Piano Finish Black",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 11: English is 'Carbon Fibre M interior trim with silver stitching/Plano Finish Black' (mapped: 'carbon fibre m interior trim with silver stitching/plano finish black'), Thai is 'ภายในห้องโดยสารตกแต่งด้วย Carbon Fibre ถักด้วยวัสดุสีเงินแบบ M คอนโซลกลางสีดำเงา แบบ Piano Finish Black' (mapped: 'ภายในห้องโดยสารตกแต่งด้วย carbon fibre ถักด้วยวัสดุสีเงินแบบ m คอนโซลกลางสีดำเงา แบบ piano finish black')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 11: English is 'Carbon Fibre M interior trim with silver stitching/Piano Finish Black' (mapped: 'carbon fibre m interior trim with silver stitching/piano finish black'), Thai is 'ภายในห้องโดยสารตกแต่งด้วย Carbon Fibre ถักด้วยวัสดุสีเงินแบบ M คอนโซลกลางสีดำเงา แบบ Piano Finish Black' (mapped: 'ภายในห้องโดยสารตกแต่งด้วย carbon fibre ถักด้วยวัสดุสีเงินแบบ m คอนโซลกลางสีดำเงา แบบ piano finish black')"
             },
             {
                 "model_name": "740d xDrive M Sport",
@@ -35073,9 +35080,9 @@
             {
                 "model_name": "M440i xDrive (Special Edition)",
                 "category": "Interior",
-                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
+                "topic": "กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-dazzle function",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti- dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti- dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti-dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-dazzle function'), Thai is 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างฝั่งคนขับและกระจกมองหลังตัดแสงอัตโนมัติ')"
             },
             {
                 "model_name": "M440i xDrive (Special Edition)",
@@ -39275,16 +39282,16 @@
             {
                 "model_name": "X5 xDrive30d M Sport",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร) / Electrical range¹ , NEDC (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร) / Electrical range¹, NEDC (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 7: English is 'Electrical range¹ , NEDC (km)' (mapped: 'electrical range¹ , nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน nedc (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 7: English is 'Electrical range¹, NEDC (km)' (mapped: 'electrical range¹, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน nedc (กิโลเมตร)')"
             },
             {
                 "model_name": "X5 xDrive30d M Sport",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹ , WLTP (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹, WLTP (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 8: English is 'Electric range¹ , WLTP (km)' (mapped: 'electric range¹ , wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 8: English is 'Electric range¹, WLTP (km)' (mapped: 'electric range¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
             },
             {
                 "model_name": "X5 xDrive30d M Sport",
@@ -39926,16 +39933,16 @@
             {
                 "model_name": "X5 xDrive50e M Sport",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร) / Electrical range¹ , NEDC (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร) / Electrical range¹, NEDC (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 7: English is 'Electrical range¹ , NEDC (km)' (mapped: 'electrical range¹ , nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน nedc (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 7: English is 'Electrical range¹, NEDC (km)' (mapped: 'electrical range¹, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน nedc (กิโลเมตร)')"
             },
             {
                 "model_name": "X5 xDrive50e M Sport",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹ , WLTP (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹, WLTP (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 8: English is 'Electric range¹ , WLTP (km)' (mapped: 'electric range¹ , wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 8: English is 'Electric range¹, WLTP (km)' (mapped: 'electric range¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
             },
             {
                 "model_name": "X5 xDrive50e M Sport",
@@ -40981,16 +40988,16 @@
             {
                 "model_name": "iX1 eDrive20L M Sport Pro",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร) / Electric range ¹, NEDC (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร) / Electric range¹, NEDC (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 4: English is 'Electric range ¹, NEDC (km)' (mapped: 'electric range ¹, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน nedc (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 4: English is 'Electric range¹, NEDC (km)' (mapped: 'electric range¹, nedc (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน NEDC (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน nedc (กิโลเมตร)')"
             },
             {
                 "model_name": "iX1 eDrive20L M Sport Pro",
                 "category": "ENGINE AND PERFORMANCE",
-                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range ¹, WLTP (km)",
+                "topic": "ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร) / Electric range¹, WLTP (km)",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 5: English is 'Electric range ¹, WLTP (km)' (mapped: 'electric range ¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
+                "reason": "Topic name mismatch/ordering difference in category 'ENGINE AND PERFORMANCE' at position 5: English is 'Electric range¹, WLTP (km)' (mapped: 'electric range¹, wltp (km)'), Thai is 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน WLTP (กิโลเมตร)' (mapped: 'ระยะทางขับเคลื่อนไฟฟ้า¹, มาตรฐาน wltp (กิโลเมตร)')"
             },
             {
                 "model_name": "iX1 eDrive20L M Sport Pro",
@@ -41177,9 +41184,9 @@
             {
                 "model_name": "iX1 eDrive20L M Sport Pro",
                 "category": "Interior",
-                "topic": "กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti- dazzle function",
+                "topic": "กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ / Interior and exterior mirrors on driver's side with automatic anti-dazzle function",
                 "type": "Cross-DB Discrepancy",
-                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti- dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti- dazzle function'), Thai is 'กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ')"
+                "reason": "Topic name mismatch/ordering difference in category 'Interior' at position 1: English is 'Interior and exterior mirrors on driver's side with automatic anti-dazzle function' (mapped: 'interior and exterior mirrors on driver's side with automatic anti-dazzle function'), Thai is 'กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ' (mapped: 'กระจกมองข้างและกระจกมองหลังตัดแสงอัตโนมัติ')"
             },
             {
                 "model_name": "iX1 eDrive20L M Sport Pro",
