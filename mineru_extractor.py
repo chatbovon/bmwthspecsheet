@@ -1762,20 +1762,54 @@ STRICT RULES:
 """
 
 
+PROMPT_STAGE5_EN_SPELL_AUDIT = """You are a strict English automotive technical proofreader auditing BMW Thailand English vehicle specification strings extracted into JSON.
+
+Inspect the provided JSON array of unique strings and return ONLY strings that contain genuine defects.
+Return a JSON array of objects with exact schema:
+[
+  {
+    "original": "<exact input string>",
+    "suggested": "<corrected string>",
+    "reason": "<brief explanation in Thai>"
+  }
+]
+
+STRICT RULES:
+1. Fix clear OCR misreads, misspelled English words, missing/extra letters, garbled words, duplicated words, broken LaTeX remnants (e.g., $^{1}$ -> ¹, $ ext{CO}_2$ -> CO₂), stray quotes, or abnormal/missing spaces (e.g., Plano -> Piano, passanger -> passenger, anti- dazzle -> anti-dazzle, 1stand -> 1st and, R20Rear: -> R20 Rear:).
+2. DO NOT touch or flag:
+   - Valid British English used by BMW (KEEP tyres, colour, bicolour, aluminium, centre, programme, fibre, litre — DO NOT convert to American English!).
+   - Unicode superscripts/subscripts: KEEP CO₂, cm³, ¹, ², ³ exactly as-is!
+   - Multiplication symbol x vs ×: KEEP as-is!
+   - Numbers, units, BMW product names (Steptronic, xDrive, Sensatec, Veganza, Servotronic, Coupé, Gran Coupé), or valid abbreviations.
+   - Strings that are already correct (DO NOT include them in output).
+3. "original" MUST match the input string character-for-character. Output a valid JSON array only (or [] if none).
+"""
+
+
 def section_5_ai_spell_auditor(final_json: dict, source_pdf_path: str, lang_code: str = "th") -> dict:
     """
-    Stage 5: Post-Assembly AI Spell-Auditor (TH only, non-blocking).
-    Audits ONLY unique Thai strings from the newly extracted brochure JSON using gemini-4-hydrogen
+    Stage 5: Post-Assembly AI Spell-Auditor (TH & EN, non-blocking).
+    Audits ONLY unique strings from the newly extracted brochure JSON using gemini-4-hydrogen
     (with fallback to gemini-3.8-flash -> gemini-3.7-flash), strictly protecting Paintwork,
     Document References, model_name, numbers, and TH/EN structural alignment.
     Saves an intermediate artifact (stage5_spell_audit_<pdf>.json) for full auditability.
     """
-    if lang_code != "th":
+    if lang_code not in ("th", "en"):
         return final_json
 
-    print(f"\n[SECTION 5] Starting AI Thai Spell-Auditor (gemini-4-hydrogen)...")
+    lang_upper = lang_code.upper()
+    print(f"\n[SECTION 5] Starting AI {lang_upper} Spell-Auditor (gemini-4-hydrogen)...")
     t0 = time.time()
     thai_re = re.compile(r"[\u0E00-\u0E7F]")
+    alpha_re = re.compile(r"[A-Za-z]")
+    pure_num_re = re.compile(r"^[\d\s.,/\-+()×x%:–—]+$")
+
+    def _is_candidate(text: str) -> bool:
+        if not text or text in ("-", "■", ""):
+            return False
+        if lang_code == "th":
+            return bool(thai_re.search(text))
+        return bool(alpha_re.search(text)) and not bool(pure_num_re.match(text))
 
     unique_set = set()
     for model in final_json.get("models", []):
@@ -1783,24 +1817,25 @@ def section_5_ai_spell_auditor(final_json: dict, source_pdf_path: str, lang_code
             cat = spec.get("category", "")
             if cat in STAGE5_SKIP_CATEGORIES:
                 continue
-            if isinstance(cat, str) and thai_re.search(cat):
+            if isinstance(cat, str) and _is_candidate(cat):
                 unique_set.add(cat)
             for d in spec.get("details", []):
                 topic = (d.get("topic") or "").strip()
                 val = str(d.get("value") or "").strip()
-                if topic and thai_re.search(topic):
+                if _is_candidate(topic):
                     unique_set.add(topic)
-                if val and val not in ("-", "■", "") and thai_re.search(val):
+                if _is_candidate(val):
                     unique_set.add(val)
 
     unique_strings = sorted(unique_set)
     if not unique_strings:
-        print("[SECTION 5] No Thai strings found to audit. Skipping.")
+        print(f"[SECTION 5] No {lang_upper} strings found to audit. Skipping.")
         return final_json
 
     models_to_try = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash"]
+    prompt_base = PROMPT_STAGE5_TH_SPELL_AUDIT if lang_code == "th" else PROMPT_STAGE5_EN_SPELL_AUDIT
     payload = json.dumps(unique_strings, ensure_ascii=False, indent=2)
-    full_prompt = f"{PROMPT_STAGE5_TH_SPELL_AUDIT}\n\nStrings to audit ({len(unique_strings)}):\n{payload}"
+    full_prompt = f"{prompt_base}\n\nStrings to audit ({len(unique_strings)}):\n{payload}"
 
     client = get_gemini_client()
     raw_findings = None
@@ -1880,7 +1915,7 @@ def section_5_ai_spell_auditor(final_json: dict, source_pdf_path: str, lang_code
                 "fixes": audit_log,
             }, af, ensure_ascii=False, indent=2)
 
-        print(f"[SECTION 5 SUCCESS] Audited {len(unique_strings)} unique TH strings in {time.time() - t0:.2f}s (Fixed {len(audit_log)} unique / {applied_count} total)")
+        print(f"[SECTION 5 SUCCESS] Audited {len(unique_strings)} unique {lang_upper} strings in {time.time() - t0:.2f}s (Fixed {len(audit_log)} unique / {applied_count} total)")
         print(f"   -> Intermediate Artifact Saved: {artifact_path}")
     except Exception as e:
         print(f"[SECTION 5 WARN] Unexpected error during Stage 5 spell audit: {e}. Continuing safely (non-blocking).")
@@ -1982,7 +2017,7 @@ def _run_single_brochure_pipeline(pdf_path: str, lang: str = "th", original_pdf_
     final_json = section_4_json_assembler(partial_specs, partial_paint, pdf_path, lang_code=lang)
     final_json["pdf_source"] = os.path.basename(orig_path)
 
-    # Stage 5: AI Thai Spell-Auditor (gemini-4-hydrogen, non-blocking, TH only)
+    # Stage 5: AI Spell-Auditor (gemini-4-hydrogen, non-blocking, TH & EN)
     final_json = section_5_ai_spell_auditor(final_json, pdf_path, lang_code=lang)
 
     # Apply Manual Overrides if configured (matched against original PDF basename)

@@ -9,7 +9,7 @@ BMW Dynamic Specsheet: Extracting tech specs from PDFs into JSON, and displaying
 ## 2. Models Setup
 - **Primary Model (Stage 1 & 3):** Use `gemini-3.5-flash-lite` as primary for extraction and proofreading tasks due to its superior speed, light resource footprint, and high quota (15 RPM / 500 RPD per key).
 - **Fallback Chain (Stage 1 & 3):** Fallback to `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.7-flash`, and `gemini-3.6-flash` only when needed.
-- **Stage 5 (TH JSON Spell-Audit):** Use `gemini-4-hydrogen` (fallback `gemini-3.8-flash`, `gemini-3.7-flash`, non-blocking) to audit unique Thai strings in newly extracted brochure JSONs after Stage 4, saving `stage5_spell_audit_<pdf>.json` as an intermediate artifact while strictly skipping `Paintwork`, `Document References`, `model_name`, and numbers.
+- **Stage 5 (TH & EN JSON Spell-Audit):** Use `gemini-4-hydrogen` (fallback `gemini-3.8-flash`, `gemini-3.7-flash`, non-blocking) to audit unique TH and EN strings in newly extracted brochure JSONs after Stage 4, saving `stage5_spell_audit_<pdf>.json` as an intermediate artifact while strictly skipping `Paintwork`, `Document References`, `model_name`, and numbers (preserving BMW British English on EN).
 - **Validation (`run_production_validation.py`):** Prioritize `gemini-4-hydrogen` first in `model_pool`, followed by `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.6-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`.
 
 ## 3. PDF Extraction & Table Grouping Constraints
