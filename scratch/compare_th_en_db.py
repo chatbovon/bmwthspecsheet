@@ -85,19 +85,78 @@ def map_category(cat):
         return "charging"
     return cat
 
-def get_mapped_topic_name(topic):
-    if not topic:
+def normalize_thai_pua(text):
+    """Normalize common Thai Private Use Area (PUA) presentation-form glyphs from PDF fonts."""
+    if not text:
         return ""
-    topic_clean = topic.strip().lower()
+    pua_map = {
+        "\uf700": "\u0e10",  # ฐ
+        "\uf701": "\u0e34",  # ิ
+        "\uf702": "\u0e35",  # ี
+        "\uf703": "\u0e36",  # ึ
+        "\uf704": "\u0e37",  # ื
+        "\uf705": "\u0e48",  # ่
+        "\uf706": "\u0e49",  # ้
+        "\uf707": "\u0e4a",  # ๊
+        "\uf708": "\u0e4b",  # ๋
+        "\uf709": "\u0e4c",  # ์
+        "\uf70a": "\u0e48",  # ่
+        "\uf70b": "\u0e49",  # ้
+        "\uf70c": "\u0e4a",  # ๊
+        "\uf70d": "\u0e4b",  # ๋
+        "\uf70e": "\u0e4c",  # ์
+        "\uf70f": "\u0e0d",  # ญ
+        "\uf710": "\u0e31",  # ั
+        "\uf711": "\u0e4d",  # ํ
+        "\uf712": "\u0e47",  # ็
+        "\uf713": "\u0e48",  # ่
+        "\uf714": "\u0e49",  # ้
+        "\uf715": "\u0e4a",  # ๊
+        "\uf716": "\u0e4b",  # ๋
+        "\uf717": "\u0e4c",  # ์
+        "\uf718": "\u0e38",  # ุ
+        "\uf719": "\u0e39",  # ู
+        "\uf71a": "\u0e3a",  # ฺ
+    }
+    return "".join(pua_map.get(ch, ch) for ch in text)
+
+def get_mapped_topic_name(topic):
+    """Return (mapped_name, is_known_mapping) for a topic string."""
+    if not topic:
+        return "", False
+    topic_norm = normalize_thai_pua(topic).strip()
+    topic_clean = topic_norm.lower()
     # Check in TOPIC_MAP
-    mapped = TOPIC_MAP.get(topic.strip())
+    mapped = TOPIC_MAP.get(topic_norm)
     if mapped:
-        return mapped.lower()
-    # Direct or substring check
+        return mapped.lower(), True
+    # Direct check against keys or values
     for k, v in TOPIC_MAP.items():
         if k.lower() == topic_clean or v.lower() == topic_clean:
-            return v.lower()
-    return topic_clean
+            return v.lower(), True
+    return topic_clean, False
+
+def has_thai_chars(text):
+    return bool(re.search(r'[\u0e00-\u0e7f]', text or ""))
+
+def has_ascii_letters(text):
+    return bool(re.search(r'[A-Za-z]', text or ""))
+
+def normalize_date_for_digits(val):
+    """Convert Buddhist Era years (25xx/26xx) to CE when paired with a Thai month name."""
+    if not val:
+        return ""
+    text = normalize_thai_pua(val).strip()
+    th_months = (
+        "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+        "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+    )
+    if any(m in text for m in th_months):
+        match_be = re.search(r'(25\d{2}|26\d{2})', text)
+        if match_be:
+            be_yr = int(match_be.group(1))
+            text = text.replace(str(be_yr), str(be_yr - 543))
+    return text
 
 def normalize_model_name(name):
     if not name:
@@ -108,10 +167,11 @@ def normalize_model_name(name):
 def clean_value(val):
     if not val:
         return "-"
-    val = val.strip().lower()
-    if val in ["-", "no", "not available", "not available"]:
+    val = normalize_thai_pua(val).strip().lower()
+    val = val.replace("–", "-").replace("—", "-").replace("−", "-")
+    if val in ["-", "no", "not available"]:
         return "-"
-    if val in ["■", "yes", "standard", "yes"]:
+    if val in ["■", "yes", "standard"]:
         return "■"
     
     val = val.replace("×", "x")
@@ -143,16 +203,23 @@ def clean_value(val):
     val = val.replace("front:", "").replace("rear:", "").replace("front", "").replace("rear", "")
     val = val.replace("ล้อหน้า:", "").replace("ล้อหลัง:", "").replace("ล้อหน้า", "").replace("ล้อหลัง", "")
     
-    # Remove all remaining non-alphanumeric characters except '-' and '■'
-    val = re.sub(r'[^a-z0-9■\-]', '', val)
+    # Remove all remaining non-alphanumeric characters except '.', '-' and '■'
+    val = re.sub(r'[^a-z0-9■\-.]', '', val)
     return val
 
 def extract_digits(val):
     if not val:
         return []
-    # Remove commas and extract all numbers (integer and decimal)
-    clean = val.replace(",", "")
-    return re.findall(r'\d+', clean)
+    # Normalize Thai PUA & Buddhist Era dates, remove commas, and extract integers/decimals
+    clean = normalize_date_for_digits(val).replace(",", "")
+    nums = re.findall(r'\d+(?:\.\d+)?', clean)
+    # Normalize trailing .0 (e.g. '10.0' == '10') while keeping '10.1' distinct from '10'
+    normalized = []
+    for n in nums:
+        if "." in n:
+            n = n.rstrip("0").rstrip(".")
+        normalized.append(n)
+    return normalized
 
 def is_ev_or_phev(model_name, specifications):
     name_lower = model_name.lower().strip()
@@ -241,13 +308,25 @@ def main():
     with open(db_en_path, "r", encoding="utf-8") as f:
         db_en = json.load(f)
 
-    # Build lookup for Thai database by pdf_source
+    # Clear existing Cross-DB Discrepancy flags across all TH and EN entries upfront
+    for entry in db_en:
+        if "low_confidence_flags" in entry:
+            entry["low_confidence_flags"] = [f for f in entry["low_confidence_flags"] if f.get("type") != "Cross-DB Discrepancy"]
+        else:
+            entry["low_confidence_flags"] = []
+    for entry in db_th:
+        if "low_confidence_flags" in entry:
+            entry["low_confidence_flags"] = [f for f in entry["low_confidence_flags"] if f.get("type") != "Cross-DB Discrepancy"]
+        else:
+            entry["low_confidence_flags"] = []
+
+    # Build lookup for Thai database by pdf_source prefix (list of entries to support shared-PDF multi-entry brochures)
     th_lookup = {}
     for entry in db_th:
         pdf = entry.get("pdf_source", "")
         if pdf and "_TH" in pdf:
             prefix = pdf.split("_TH")[0]
-            th_lookup[prefix] = entry
+            th_lookup.setdefault(prefix, []).append(entry)
 
     discrepancies_count = 0
     audit_reports = []  # List of critical technical issues for specsheet_audit_report.md
@@ -258,39 +337,76 @@ def main():
             continue
             
         prefix = pdf_en.split("_EN")[0]
-        th_entry = th_lookup.get(prefix)
-        if not th_entry:
+        th_entries = th_lookup.get(prefix)
+        if not th_entries:
             continue
 
-        print(f"\n[COMPARE] Comparing EN: {pdf_en} <-> TH: {th_entry.get('pdf_source')}")
-
-        # Map TH models by normalized name
+        # Map TH models across all entries sharing this prefix: norm_name -> (th_entry, th_model)
         th_models = {}
-        for tm in th_entry.get("models", []):
-            norm_name = normalize_model_name(tm.get("model_name"))
-            if norm_name:
-                th_models[norm_name] = tm
+        for te in th_entries:
+            for tm in te.get("models", []):
+                norm_name = normalize_model_name(tm.get("model_name"))
+                if norm_name:
+                    th_models[norm_name] = (te, tm)
 
-        # Clear existing Cross-DB Discrepancy flags in the English entry
-        if "low_confidence_flags" in en_entry:
-            en_entry["low_confidence_flags"] = [f for f in en_entry["low_confidence_flags"] if f.get("type") != "Cross-DB Discrepancy"]
-        else:
-            en_entry["low_confidence_flags"] = []
-
-        # Clear existing Cross-DB Discrepancy flags in the Thai entry
-        if "low_confidence_flags" in th_entry:
-            th_entry["low_confidence_flags"] = [f for f in th_entry["low_confidence_flags"] if f.get("type") != "Cross-DB Discrepancy"]
-        else:
-            th_entry["low_confidence_flags"] = []
+        print(f"\n[COMPARE] Comparing EN: {pdf_en} <-> TH: {th_entries[0].get('pdf_source')}")
 
         for en_model in en_entry.get("models", []):
             model_name = en_model.get("model_name")
             norm_name = normalize_model_name(model_name)
             
-            th_model = th_models.get(norm_name)
-            if not th_model:
+            matched_th = th_models.get(norm_name)
+            if not matched_th:
                 print(f"  [WARNING] Model '{model_name}' not found in Thai brochure.")
                 continue
+            th_entry, th_model = matched_th
+
+            # Compare images and image_status strictly (Rule 8)
+            en_images = en_model.get("images") or {}
+            th_images = th_model.get("images") or {}
+            if en_images != th_images:
+                reason = f"Image mapping mismatch: Thai has {len(th_images)} images, English has {len(en_images)} images"
+                print(f"    [MISMATCH] {model_name} - {reason}")
+                flag_data = {
+                    "model_name": model_name,
+                    "category": "Images",
+                    "topic": "images",
+                    "type": "Cross-DB Discrepancy",
+                    "reason": reason
+                }
+                en_entry["low_confidence_flags"].append(flag_data)
+                th_entry["low_confidence_flags"].append(flag_data)
+                audit_reports.append({
+                    "pdf": th_entry.get("pdf_source"),
+                    "model": model_name,
+                    "category": "Images",
+                    "type": "Image Mapping Mismatch (ข้อมูลรูปภาพ TH/EN ไม่ตรงกัน)",
+                    "detail": reason
+                })
+                discrepancies_count += 1
+
+            en_img_status = en_model.get("image_status")
+            th_img_status = th_model.get("image_status")
+            if en_img_status != th_img_status:
+                reason = f"image_status mismatch: Thai is '{th_img_status}', English is '{en_img_status}'"
+                print(f"    [MISMATCH] {model_name} - {reason}")
+                flag_data = {
+                    "model_name": model_name,
+                    "category": "Images",
+                    "topic": "image_status",
+                    "type": "Cross-DB Discrepancy",
+                    "reason": reason
+                }
+                en_entry["low_confidence_flags"].append(flag_data)
+                th_entry["low_confidence_flags"].append(flag_data)
+                audit_reports.append({
+                    "pdf": th_entry.get("pdf_source"),
+                    "model": model_name,
+                    "category": "Images",
+                    "type": "Image Status Mismatch (สถานะรูปภาพ TH/EN ไม่ตรงกัน)",
+                    "detail": reason
+                })
+                discrepancies_count += 1
 
             # Compare specifications category by category strictly index-by-index
             en_specs = en_model.get("specifications", [])
@@ -439,11 +555,21 @@ def main():
                     val_en = details_en[j].get("value", "")
                     val_th = details_th[j].get("value", "")
 
-                    t_en_mapped = get_mapped_topic_name(topic_en)
-                    t_th_mapped = get_mapped_topic_name(topic_th)
+                    is_paintwork = (mapped_cat_en == "paintwork & upholstery")
+                    t_en_mapped, en_known = get_mapped_topic_name(topic_en)
+                    t_th_mapped, th_known = get_mapped_topic_name(topic_th)
 
-                    if t_en_mapped != t_th_mapped:
-                        reason = f"Topic name mismatch/ordering difference in category '{cat_en}' at position {j+1}: English is '{topic_en}' (mapped: '{t_en_mapped}'), Thai is '{topic_th}' (mapped: '{t_th_mapped}')"
+                    # Check topic alignment ONLY when comparable (both in TOPIC_MAP, or Paintwork English color names)
+                    # IMPORTANT: Never skip value comparison on aligned rows.
+                    topic_mismatch = False
+                    if is_paintwork:
+                        if topic_en.strip().lower() != topic_th.strip().lower():
+                            topic_mismatch = True
+                    elif en_known and th_known and t_en_mapped != t_th_mapped:
+                        topic_mismatch = True
+
+                    if topic_mismatch:
+                        reason = f"Topic name mismatch/ordering difference in category '{cat_en}' at position {j+1}: English is '{topic_en}', Thai is '{topic_th}'"
                         print(f"    [MISMATCH] {model_name} / {cat_en} - {reason}")
                         flag_data = {
                             "model_name": model_name,
@@ -462,10 +588,8 @@ def main():
                             "detail": reason
                         })
                         discrepancies_count += 1
-                        continue
 
                     # Compare values strictly
-                    is_paintwork = (mapped_cat_en == "paintwork & upholstery")
                     if is_paintwork:
                         if not is_paintwork_value_similar(val_th, val_en):
                             reason = f"Paintwork color '{topic_en}' upholstery mismatch: Thai has '{val_th}', English has '{val_en}'"
@@ -492,6 +616,22 @@ def main():
                         clean_th = clean_value(val_th)
 
                         if clean_en != clean_th:
+                            is_option_conflict = (clean_en == "■" and clean_th == "-") or (clean_en == "-" and clean_th == "■")
+                            digits_th = extract_digits(val_th)
+                            digits_en = extract_digits(val_en)
+                            is_numeric_conflict = (digits_th != digits_en) and (len(digits_th) > 0 or len(digits_en) > 0)
+
+                            # Descriptive bilingual prose (e.g. Engine type, Light alloy wheels, reference notes):
+                            # Thai sentence vs English sentence with identical numeric specs is expected, not a conflict.
+                            is_bilingual_prose = (
+                                not is_option_conflict
+                                and not is_numeric_conflict
+                                and has_thai_chars(val_th)
+                                and has_ascii_letters(val_en)
+                            )
+                            if is_bilingual_prose:
+                                continue
+
                             reason = f"Value mismatch for '{topic_th}' / '{topic_en}': Thai has '{val_th}', English has '{val_en}'"
                             print(f"    [MISMATCH] {model_name} / {cat_en} - {reason}")
 
@@ -505,11 +645,6 @@ def main():
                             en_entry["low_confidence_flags"].append(flag_data)
                             th_entry["low_confidence_flags"].append(flag_data)
                             discrepancies_count += 1
-
-                            is_option_conflict = (clean_en == "■" and clean_th == "-") or (clean_en == "-" and clean_th == "■")
-                            digits_th = extract_digits(val_th)
-                            digits_en = extract_digits(val_en)
-                            is_numeric_conflict = (digits_th != digits_en) and (len(digits_th) > 0 or len(digits_en) > 0)
 
                             if is_option_conflict:
                                 audit_reports.append({
