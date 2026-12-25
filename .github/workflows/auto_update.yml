@@ -1,9 +1,6 @@
 name: BMW Auto-Update Specs
 
 on:
-  push:
-    branches:
-      - main
   schedule:
     - cron: '0 19 * * *' # Runs every day at 02:00 AM ICT (UTC+7 -> 19:00 UTC)
   workflow_dispatch: # Allows manual runs from the GitHub Actions tab
@@ -145,7 +142,7 @@ jobs:
         git pull --rebase origin ${{ github.head_ref || github.ref_name }} || true
         
         # Check if there are any database or audit changes
-        git add bmw_master_specs.json bmw_master_specs_en.json bmw_custom_specs.json bmw_custom_specs_en.json specsheet_audit_report.md .nojekyll generate_model_dossier.py
+        git add bmw_master_specs.json bmw_master_specs_en.json bmw_custom_specs.json bmw_custom_specs_en.json specsheet_audit_report.md .nojekyll
         git add -f dossier/ || true
         git add -f bmw_ai_specs.json bmw_ai_specs_en.json || true
         git add -f 'images/**/*.png' 'images/**/*.webp' || true

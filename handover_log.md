@@ -1,3 +1,7 @@
+> **[ARCHIVED / HISTORICAL LOG — June 2026]**
+> เอกสารนี้เป็นบันทึกประวัติการส่งมอบงานในระยะแรกของโปรเจ็ค (มิ.ย. 2026) ข้อมูลโมเดลและสถาปัตยกรรมบางส่วนได้เปลี่ยนแปลงแล้ว
+> กรุณาอ้างอิงเอกสารปัจจุบันที่ [`technical_workflow.md`](technical_workflow.md) และ [`GEMINI.md`](GEMINI.md) แทน
+
 # BMW Dynamic Specsheet — Handover Log
 
 **Last Updated:** 29 June 2026, 13:30 (ICT)  

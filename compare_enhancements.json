@@ -92,6 +92,33 @@
           "is_real_vehicle_verified": true,
           "note": "รถจริงมี",
           "verified_date": "2026-12-03"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "4:30 ชม.*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
         }
       ],
       "en": [
@@ -103,6 +130,33 @@
           "is_real_vehicle_verified": true,
           "note": "รถจริงมี",
           "verified_date": "2026-12-03"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "4 hours 30 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
         }
       ]
     },
@@ -127,6 +181,774 @@
           "is_real_vehicle_verified": true,
           "note": "รถจริงมี",
           "verified_date": "2026-12-03"
+        }
+      ]
+    },
+    "530e Inspiring": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "2 ชั่วโมง 15 นาที*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "2 hours 15 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "530e M Sport": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "2 ชั่วโมง 15 นาที*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "2 hours 15 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/5-series/sedan/bmw-5-series-sedan-phev-overview.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "330e M Sport": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-plug-in-hybrid.html/the-new-330e-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "2 ชั่วโมง 15 นาที*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-plug-in-hybrid.html/the-new-330e-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-plug-in-hybrid.html/the-new-330e-m-sport.bmw",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-plug-in-hybrid.html/the-new-330e-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "2 hours 15 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-plug-in-hybrid.html/the-new-330e-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-plug-in-hybrid.html/the-new-330e-m-sport.bmw",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "750e xDrive M Sport": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "3 ชั่วโมง*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "3 hours*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "M760e xDrive": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "3 ชั่วโมง*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "3 hours*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/7-series/7-series-sedan/bmw-7-series-sedan.html/bmw-740d-m-sport.bmw",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "X5 50e xDrive M Sport": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "4:30 ชม.*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "4 hours 30 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "XM": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "4 ชั่วโมง 25 นาที*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "4 hours 25 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "XM Label Red": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "4 ชั่วโมง 25 นาที*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "4 hours 25 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "XM 50e": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "4 ชั่วโมง 25 นาที*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "4 hours 25 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "XM 50e (Shadow Line)": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "4 ชั่วโมง 25 นาที*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "7.4",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "4 hours 25 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/m-series/xm/bmw-xm-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "M5": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-sedan-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "2 ชม. 15 นาที*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-sedan-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-sedan-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-sedan-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "2 hours 15 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-sedan-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-sedan-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "M5 Touring": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "กำลังการชาร์จแบบกระแสสลับ (AC) สูงสุด (กิโลวัตต์)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-touring-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "ระยะเวลาในการชาร์จแบบกระแสสลับ (AC) จาก 0 - 100%",
+          "original_topic": "",
+          "value": "2 ชม. 15 นาที*",
+          "is_real_vehicle_verified": true,
+          "note": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-touring-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "ข้อมูลเอกสารอ้างอิง",
+          "topic": "หมายเหตุการชาร์จ AC",
+          "original_topic": "",
+          "value": "อ้างอิงจาก https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-touring-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "ข้อมูลอ้างอิงจากเว็บไซต์ BMW Thailand (ไม่มีในโบรชัวร์ PDF)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Maximum AC charging power (kW)",
+          "original_topic": "",
+          "value": "11",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-touring-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Engine and Performance",
+          "topic": "AC charging time 0 - 100%",
+          "original_topic": "",
+          "value": "2 hours 15 minutes*",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-touring-technical-data.html",
+          "verified_date": "2026-12-25"
+        },
+        {
+          "category": "Document References",
+          "topic": "AC Charging Reference Note",
+          "original_topic": "",
+          "value": "Referenced from https://www.bmw.co.th/th/all-models/m-series/m5-series/bmw-m5-touring-technical-data.html",
+          "is_real_vehicle_verified": true,
+          "note": "Referenced from official BMW Thailand website (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "iX3 40L xDrive M Sport": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "มอเตอร์ไฟฟ้า",
+          "original_topic": "มอเตอร์ไฟฟ้า",
+          "value": "BMW eDrive technology รุ่นที่ 6 (800 V)",
+          "is_real_vehicle_verified": true,
+          "note": "ระบุสถาปัตยกรรม 800 V เพิ่มเติมสำหรับหน้า Compare (ในโบรชัวร์ PDF ไม่ได้ระบุแรงดันไฟฟ้า)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Electric motor",
+          "original_topic": "Electric motor",
+          "value": "Sixth-generation BMW eDrive technology (800 V)",
+          "is_real_vehicle_verified": true,
+          "note": "800 V architecture detail added for Compare view (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
+        }
+      ]
+    },
+    "iX3 50 xDrive M Sport": {
+      "th": [
+        {
+          "category": "เครื่องยนต์และสมรรถนะ",
+          "topic": "มอเตอร์ไฟฟ้า",
+          "original_topic": "มอเตอร์ไฟฟ้า",
+          "value": "BMW eDrive technology รุ่นที่ 6 (800 V)",
+          "is_real_vehicle_verified": true,
+          "note": "ระบุสถาปัตยกรรม 800 V เพิ่มเติมสำหรับหน้า Compare (ในโบรชัวร์ PDF ไม่ได้ระบุแรงดันไฟฟ้า)",
+          "verified_date": "2026-12-25"
+        }
+      ],
+      "en": [
+        {
+          "category": "Engine and Performance",
+          "topic": "Electric motor",
+          "original_topic": "Electric motor",
+          "value": "Sixth-generation BMW eDrive technology (800 V)",
+          "is_real_vehicle_verified": true,
+          "note": "800 V architecture detail added for Compare view (omitted in PDF brochure)",
+          "verified_date": "2026-12-25"
         }
       ]
     }
